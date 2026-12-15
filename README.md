@@ -1,6 +1,10 @@
+![Skills That I Use](assets/banner.svg)
+
 # Skills That I Use
 
-> Bộ sưu tập các **AI Agent Skills** mình đang sử dụng — **mỗi skill được tách thành một trang riêng biệt**, trình bày theo đúng 4 phần *(Nó giải quyết gì · Bên trong chạy thế nào · Cách dùng & ví dụ thật · Khi nào dùng / không dùng)* để **mở lên là hiểu ngay**.
+> Bộ sưu tập các **AI Agent Skills** mình đang sử dụng — **mỗi skill được tách thành một trang riêng biệt**, trình bày đồng nhất *(Nó giải quyết gì · Sơ đồ & cơ chế bên trong · Ví dụ thực tế · Lệnh cài đặt nhanh)* để **mở lên là hiểu ngay và cài được luôn**.
+
+👉 Muốn cài nhanh toàn bộ stack lên máy mới? Xem **[Cheatsheet cài đặt nhanh 1 trang](guides/installation-cheatsheet.md)**.
 
 ---
 
@@ -41,6 +45,7 @@
 
 ## Tài liệu tổng hợp & Cẩm nang thiết kế (`guides/` & `templates/`)
 
+- **[Cheatsheet cài đặt nhanh toàn bộ stack](guides/installation-cheatsheet.md)** — Bảng lệnh copy-paste cài đặt tất cả 15 skill lên Antigravity, Claude Code, Cursor, Codex.
 - **[Cách kết hợp các bộ skill không xung đột](guides/combining-skills.md)** — Công thức ghép **Superpowers + Agent Skills**, và ma trận chọn nhanh giữa **Subagent vs `run-workflow` vs Swarm vs Paperclip vs Open-SDLC**.
 - **[Nghệ thuật thiết kế `SKILL.md` chuẩn](guides/designing-skills.md)** — Đúc kết từ 352 `SKILL.md` của 6 hãng lớn (Progressive Disclosure 3 tầng, viết trigger, độ tự do theo rủi ro).
 - **[So sánh kiến trúc 4 Coding Agent](guides/coding-agents-architecture.md)** — Đối chiếu Claude Code, OpenAI Codex, Google Antigravity và Cursor.

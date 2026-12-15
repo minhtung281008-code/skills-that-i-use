@@ -33,5 +33,10 @@ flowchart TD
 - **Thay vì sửa ngay câu SQL hoàn chỉnh**, ở Tầng 1 gia sư trả lời ngắn gọn (<150 từ): đưa một bảng giả lập 3 dòng có 1 dòng chứa `NULL` ở cột lọc, hỏi: *"Nếu bảng `orders` có 1 dòng `customer_id = NULL`, biểu thức `id NOT IN (SELECT customer_id FROM orders)` sẽ trả về gì cho mọi dòng còn lại?"*
 - Chỉ khi bạn tự trace và thử lại (hoặc đã thử 2 lần vẫn bí) thì gia sư mới nâng sang Tầng 2 (gợi mở `NOT EXISTS` hoặc lọc `IS NOT NULL`) và Tầng 3.
 
+## Cài đặt & Bắt đầu nhanh
+
+- **Cài đặt:** Đặt tệp `SKILL.md` vào `~/.gemini/config/skills/ds-socratic-tutor/SKILL.md` (dùng toàn cục) hoặc `.agents/skills/ds-socratic-tutor/SKILL.md` trong repo học tập `Hoc_Hanh`.
+- **Cách dùng:** Dán đề bài Codeforces / SQL cùng đoạn code đang bị `WA`/`RE`/`TLE` và nhắn *"Giúp mình debug bài này theo kiểu Socratic, đừng đưa đáp án ngay"* — gia sư sẽ bắt đầu từ Tầng 1.
+
 ---
 [← Smart OJT FPT Pack](smart-ojt-fpt.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Antigravity Built-in & Comms →](antigravity-builtin.md)

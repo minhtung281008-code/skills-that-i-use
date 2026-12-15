@@ -4,7 +4,7 @@
 
 | Thông tin | Chi tiết |
 | :--- | :--- |
-| **Nguồn trong máy** | `open-sdlc-skills.zip` (21+ quy trình theo vai trò + 7 tài liệu giao ước `_shared/`) |
+| **Nguồn gốc** | [FootprintAI/open-sdlc-skills](https://github.com/FootprintAI/open-sdlc-skills) (`open-sdlc-skills.zip` — 21+ quy trình theo vai trò + 7 giao ước `_shared/`) |
 | **Giải quyết nỗi đau gì** | Muốn nhiều AI đóng vai từng bộ phận trong công ty phần mềm chạy xuyên suốt từ PRD đến Release nhưng không muốn dựng hạ tầng quản lý phức tạp và không được phép để AI tự code rồi tự duyệt merge. |
 | **Cơ chế lõi** | Mọi trạng thái nằm trên **GitHub/GitLab Issues, PR, Labels & `docs/`** + định tuyến model tăng dần + **QA đối kháng trong container offline** + **Merge Steward merge từng PR khóa SHA**. |
 | **Khi nào dùng** | Xây và vận hành kho phần mềm thật trên GitHub hoặc GitLab cần tách bạch chặt giữa người viết code, người kiểm thử, người review và người merge. |
@@ -49,6 +49,25 @@ flowchart LR
 8. **Hậu kiểm gom sau khi phát hành (Post-Release Batched Verification):**
    - Nguyên tắc: *"Xác minh môi trường thật là bước hậu kiểm sau deploy, không làm tắc cổng merge."*
    - Các tiêu chí cần kiểm chứng trên môi trường thật được ghi nhãn `needs-verification` → ghi dòng vào 1 **Release Verification Ticket** duy nhất → merge bình thường → deploy chung lên `dev` → cắt tag `vX.Y.Z` → QA quét 1 lượt trên đúng commit tag. Nếu phát hiện lỗi thì mở ticket sửa ở `vX.Y.Z+1` (**không bao giờ dời tag cũ**).
+
+## Cài đặt & Bắt đầu nhanh
+
+Mỗi vai trò là 1 tệp `<namespace>/<name>.md`, gọi bằng `/<namespace>-<name>` (bắt buộc giữ kèm thư mục `_shared/` vì các skill đọc hợp đồng tracker & label từ đó):
+
+```bash
+git clone https://github.com/FootprintAI/open-sdlc-skills.git
+cd open-sdlc-skills
+for f in */*.md; do
+  case "$f" in _shared/*) continue;; esac
+  ns=$(dirname "$f"); name=$(basename "$f" .md)
+  mkdir -p ~/.claude/skills/"$ns-$name"
+  cp "$f" ~/.claude/skills/"$ns-$name"/SKILL.md
+done
+mkdir -p ~/.claude/skills/_shared
+cp _shared/*.md ~/.claude/skills/_shared/
+```
+
+*(Trên Antigravity, đổi đường dẫn đích sang `~/.gemini/config/skills/` hoặc `.agents/skills/` của dự án.)*
 
 ---
 [← Paperclip](paperclip.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Graphify →](graphify.md) · [So sánh 5 mô hình Đa tác tử →](../guides/combining-skills.md)

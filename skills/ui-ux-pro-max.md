@@ -61,5 +61,19 @@ Script `validate-tokens.cjs` quét toàn bộ `src/` để bắt mọi mã màu 
 2. Hệ thống tự chọn bố cục **App Shell**, bảng màu tương phản cao chuẩn WCAG, cặp font sạch cho bảng dữ liệu và xuất sẵn `MASTER.md` + `tokens.css`.
 3. Tiếp theo truy vấn `--stack nextjs` và `--stack shadcn`, dựng giao diện bằng biến `var(...)`, rồi chạy `validate-tokens.cjs` xác nhận không còn mã hex rời rạc.
 
+## Cài đặt & Bắt đầu nhanh
+
+```bash
+# 1. Cài CLI toàn cục
+npm install -g ui-ux-pro-max-cli
+
+# 2. Vào thư mục dự án và khởi tạo đúng AI assistant của bạn
+cd /path/to/your/project
+uipro init --ai antigravity   # Antigravity
+# Hoặc: uipro init --ai claude | cursor | windsurf | copilot
+```
+
+- **Yêu cầu bổ sung:** Python 3 (dùng thư viện chuẩn, không cần `pip install`) để chạy bộ tìm kiếm BM25 `search.py`.
+
 ---
 [← Humanizer](humanizer.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Diagram Design →](diagram-design.md)

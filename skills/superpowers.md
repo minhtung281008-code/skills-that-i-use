@@ -4,6 +4,7 @@
 
 | Thông tin | Chi tiết |
 | :--- | :--- |
+| **Nguồn gốc** | [obra/superpowers](https://github.com/obra/superpowers) (Jesse Vincent — 15 skill) |
 | **Giải quyết nỗi đau gì** | Khi gặp việc dài hoặc áp lực, AI hay tự hợp lý hóa để bỏ bước (*"dễ quá khỏi test"*, *"chắc chạy rồi"*) và bị mất trí nhớ khi context dài. |
 | **Cơ chế lõi** | **Luật Sắt (Iron Laws)** + **Bảng chống tự biện minh** + **Sổ tiến độ trên đĩa** + **Subagent ngữ cảnh sạch**. |
 | **Khi nào dùng** | Xây tính năng mới nghiêm túc, refactor lớn, sửa bug hóc búa, hoặc cần AI chạy tự chủ nhiều task liên tiếp mà không trôi chất lượng. |
@@ -68,6 +69,15 @@ flowchart TD
 2. Sau khi bạn duyệt bản thiết kế, `writing-plans` tách ra 4 task nhỏ kèm hợp đồng `Consumes/Produces` và ca biên.
 3. `using-git-worktrees` tách nhánh riêng chạy test nền xanh; `subagent-driven-development` giao từng task cho implementer viết test đỏ trước rồi mới code, reviewer soi 2 lớp Spec + Quality.
 4. Xong cả 4 task, chạy review toàn nhánh, liệt kê mọi quyết định nhỏ đã tự xử lý (*Rulings I made*), rồi `finishing-a-development-branch` hỏi bạn chọn Merge local, Tạo PR hay Giữ nhánh.
+
+## Cài đặt & Bắt đầu nhanh
+
+- **Trên Antigravity / Claude Code (khuyên dùng):** Cài plugin `superpowers` qua **Plugins Manager / Marketplace** (hoặc `/plugin install superpowers`).
+- **Đa nền tảng (CLI mở):**
+  ```bash
+  npx skills add obra/superpowers
+  ```
+- **Gọi thử ngay:** Nói *"Mình có ý tưởng tính năng mới muốn thiết kế"* (tự kích hoạt `brainstorming`) hoặc *"Giúp mình tìm hiểu tại sao lỗi này xảy ra"* (tự kích hoạt `systematic-debugging`).
 
 ---
 [← Quay về danh sách Skill](../README.md) · [Xem tiếp: Agent Skills →](agent-skills.md) · [Cách ghép Superpowers + Agent Skills →](../guides/combining-skills.md)

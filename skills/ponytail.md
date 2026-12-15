@@ -50,5 +50,20 @@ Thay vì liệt kê 15 lời khuyên chung chung về đặt tên biến, Ponyta
 - **Nice to have #2 (Lean — reuse):** Hàm `formatVnd` mới viết trùng với `utils/currency.ts:14` đang có sẵn → xóa 18 dòng, import lại.
 - Chốt: `Verdict: fix 1 first. Lean: -18 lines possible.`
 
+## Cài đặt & Bắt đầu nhanh
+
+- **Claude Code (gửi 2 lượt riêng):**
+  ```text
+  /plugin marketplace add DietrichGebert/ponytail
+  /plugin install ponytail@ponytail
+  ```
+- **Codex:**
+  ```bash
+  codex plugin marketplace add DietrichGebert/ponytail
+  codex plugin add ponytail@ponytail
+  ```
+- **Antigravity / Cursor / Agent khác:** Clone [DietrichGebert/ponytail](https://github.com/dietrichgebert/ponytail) và copy thư mục `skills/ponytail*` vào `~/.gemini/config/skills/` (hoặc `.agents/skills/` của dự án).
+- **Lệnh dùng ngay:** `/ponytail full` (bật mặc định), `/ponytail-review` (review diff), `/ponytail-audit` (kiểm toán toàn repo), `/ponytail-debt` (quét comment `shortcut:`).
+
 ---
 [← Graphify](graphify.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Humanizer →](humanizer.md)

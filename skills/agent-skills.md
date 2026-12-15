@@ -11,7 +11,16 @@
 
 ---
 
-## 6 Hành vi nền bắt buộc (`using-agent-skills`)
+## 6 Pha SDLC & 6 Hành vi nền bắt buộc (`using-agent-skills`)
+
+```mermaid
+flowchart LR
+    P1["1. DEFINE\ninterview-me\nidea-refine\nspec-driven"] --> P2["2. PLAN\nplanning\nconstraints\ncontext-eng"]
+    P2 --> P3["3. BUILD\nincremental\ntdd · source-driven\nfrontend · api"]
+    P3 --> P4["4. VERIFY\ndebugging\ndevtools · a11y\nperf · security"]
+    P4 --> P5["5. REVIEW\ncode-review\ncode-simplification\ndoubt-driven"]
+    P5 --> P6["6. SHIP\nci-cd · observability\nmigration · docs\nshipping-and-launch"]
+```
 
 Mọi skill trong bộ này đều vận hành trên 6 nguyên tắc cứng:
 1. **Nêu rõ giả định (`ASSUMPTIONS I'M MAKING...`):** Cho người dùng chỉnh ngay trước khi đi sai hướng.
@@ -66,6 +75,20 @@ Mọi skill trong bộ này đều vận hành trên 6 nguyên tắc cứng:
 1. Chạy `constraint-driven-development`: skill tự quét stack (TypeScript/Vitest/ESLint), hỏi tối đa 4 câu, tạo `CONSTRAINTS.md` với Floor cấm `@ts-ignore` và Ratchet khóa coverage ở đúng mức hiện tại để chỉ đi lên.
 2. Trước khi sửa module thanh toán, chạy `doubt-driven-development`: skill tách riêng thiết kế, mời thêm một model khác soi lỗ hổng race condition trước khi bạn viết dòng code đầu tiên.
 3. Lúc chuẩn bị ra mắt, `shipping-and-launch` lập kế hoạch bật Feature Flag 5% Canary trong 24h kèm ngưỡng rollback tự động rõ ràng.
+
+## Cài đặt & Bắt đầu nhanh
+
+```bash
+# Cài toàn bộ 26 skill (hỗ trợ 70+ agent: Antigravity, Claude Code, Cursor, Codex, Copilot...)
+npx skills add addyosmani/agent-skills
+
+# Xem danh sách trước khi cài hoặc cài lẻ từng skill
+npx skills add addyosmani/agent-skills --list
+npx skills add addyosmani/agent-skills --skill interview-me
+npx skills add addyosmani/agent-skills --skill constraint-driven-development
+```
+
+- **Bắt đầu ngay:** Mở repo và yêu cầu *"Set up constraints cho dự án này"* (`constraint-driven-development`) hoặc *"Interview me trước khi viết spec"* (`interview-me`).
 
 ---
 [← Superpowers](superpowers.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Antigravity Swarm →](swarm.md) · [Cách ghép với Superpowers →](../guides/combining-skills.md)

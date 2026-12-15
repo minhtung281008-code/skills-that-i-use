@@ -11,6 +11,17 @@
 
 ---
 
+## Kiến trúc tổng thể: Paperclip Control Plane
+
+```mermaid
+flowchart TB
+    Board(("Board (Người thật)\nDuyệt tuyển · Ngân sách · Thẻ tương tác")) <--> CP["Paperclip Control Plane Server\nOrg Chart · Issues · Atomic Checkout · Secrets · Routines"]
+    CP <--> HB1["Agent #1 (CEO / Planner)\nThức dậy theo Heartbeat"]
+    CP <--> HB2["Agent #2 (Coding Agent)\nClaude Code / Codex / Gemini qua pc CLI"]
+    HB1 <--> PARA[("PARA Memory ($AGENT_HOME)\nlife/ (Hot·Warm·Cold) · memory/ · MEMORY.md")]
+    HB2 <--> PARA
+```
+
 ## 5 Trụ cột vận hành của Paperclip
 
 ### 1. Nhịp tim (Heartbeats) & Quy trình 9 bước (`paperclip`)
@@ -59,6 +70,21 @@ $AGENT_HOME/
 4. **Assistant Plugins (9):** `delegate-work`, `follow-up-results`, `review-my-team`.
 5. **LLM Wiki (6):** `wiki-ingest`, `wiki-query`, `wiki-lint`, `wiki-maintainer`, `index-refresh`, `paperclip-distill`.
 6. **Onboarding & Bridge (5):** `content-machine`, `paperclip-task-bridge`, `first-task`.
+
+## Cài đặt & Bắt đầu nhanh
+
+Yêu cầu **Node.js 24.11 trở lên** (tự host, không cần tài khoản ngoài):
+
+```bash
+# Cài đặt và khởi tạo nhanh ở chế độ local
+npx paperclipai@latest onboard --yes
+
+# Hoặc chạy thử trong môi trường tách biệt có sẵn CEO agent (không cài service)
+ANTHROPIC_API_KEY=... npx paperclipai test-drive
+```
+
+- **Chế độ mạng nội bộ / bảo mật:** `npx paperclipai@latest onboard --yes --bind lan` (hoặc `--bind tailnet`).
+- **Tích hợp với Antigravity / Coding Agent:** Copy thư mục `skills/{paperclip*,para-memory-files,agentmail,slack}` từ repo vào `~/.gemini/config/skills/` để dùng ngay CLI `pc` và bộ nhớ PARA.
 
 ---
 [← Dynamic Workflows (`run-workflow`)](run-workflow.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Open-SDLC →](open-sdlc.md) · [So sánh 5 mô hình Đa tác tử →](../guides/combining-skills.md)

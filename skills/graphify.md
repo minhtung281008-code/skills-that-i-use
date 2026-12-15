@@ -62,5 +62,22 @@ flowchart LR
 2. Thay vì đọc hàng chục file, bạn hỏi: *"`OrderService` nối với `NotificationWorker` qua đâu?"* → `/graphify path "OrderService" "NotificationWorker"` trả ra chính xác từng bước nhảy kèm nhãn `EXTRACTED` và `file:line`.
 3. Trước khi sửa hàm tính phí `calculateFee`, chạy `graphify callers calculateFee --depth 3` để biết mọi nhánh bị ảnh hưởng trong tích tắc.
 
+## Cài đặt & Bắt đầu nhanh
+
+Yêu cầu **Python 3.11.5–3.14** và `uv` (hoặc `pipx`):
+
+```bash
+# 1. Cài CLI Graphify (chú ý 2 chữ 'y': graphifyy)
+uv tool install graphifyy      # hoặc: pipx install graphifyy
+
+# 2. Cài skill vào AI assistant bạn đang dùng
+graphify install                     # Claude Code (mặc định)
+graphify cursor install              # Cursor
+graphify install --platform codex    # Codex (gọi bằng $graphify)
+```
+
+- **Trên Antigravity:** Copy thư mục `graphify/` (`SKILL.md` + `references/`) vào `~/.gemini/config/skills/graphify/` sau khi cài CLI `graphifyy`.
+- **Chạy lần đầu:** Vào thư mục repo và gõ `graphify .` → mở `graphify-out/graph.html` để xem bản đồ trực quan hoặc hỏi thẳng AI về kiến trúc repo.
+
 ---
 [← Open-SDLC](open-sdlc.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Ponytail →](ponytail.md)

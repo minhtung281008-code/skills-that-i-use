@@ -46,5 +46,20 @@ flowchart LR
 - **Trước (đầy mùi AI):** *"This tool isn't just a linter — it's a pivotal shift in the developer landscape, meticulously empowering teams to ship cleaner, faster, and more robust code. That is the real win."*
 - **Sau (qua Humanizer):** *"This tool checks formatting, catches type errors, and blocks broken imports before commit."*
 
+## Cài đặt & Bắt đầu nhanh
+
+- **Đa nền tảng (Antigravity / Codex / Cursor / Claude Code cũ):**
+  ```bash
+  npx skills add blader/humanizer
+  # Hoặc cài global cho 1 agent cụ thể:
+  npx skills add blader/humanizer --global --agent codex
+  ```
+- **Claude Code (v2.1.142+):**
+  ```text
+  /plugin marketplace add blader/humanizer
+  /plugin install humanizer@humanizer
+  ```
+- **Cách gọi:** Dán đoạn văn kèm `/humanizer`, hoặc chỉ định file (*"Dùng humanizer chuốt lại phần văn xuôi của `README.md`"*).
+
 ---
 [← Ponytail](ponytail.md) · [Danh sách Skill](../README.md) · [Xem tiếp: UI/UX Pro Max →](ui-ux-pro-max.md)

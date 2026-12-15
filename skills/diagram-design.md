@@ -53,5 +53,18 @@ flowchart LR
 1. Đưa file `arch.mmd` → `mermaid_extract.py` rút ra 18 node, đề xuất gộp thành 9 node theo chế độ `balanced` cho `slide-16x9`, xác nhận với bạn trước khi vẽ.
 2. Agent vẽ file HTML/SVG tự chứa, chạy `verify_geometry.py` sửa sạch 2 chỗ đường nối sát nhau, chạy `export_png.py` chụp bằng Playwright kiểm tra bằng mắt rồi giao cả bản `.html` lẫn `.png` độ nét cao.
 
+## Cài đặt & Bắt đầu nhanh
+
+- **Đa nền tảng (Antigravity, Cursor, Codex, Copilot, Gemini CLI, Windsurf...):**
+  ```bash
+  npx skills add cathrynlavery/diagram-design
+  ```
+- **Claude Code:**
+  ```text
+  /plugin marketplace add cathrynlavery/diagram-design
+  /plugin install diagram-design@diagram-design
+  ```
+- **Lưu ý xuất PNG:** `self_check.py` và `verify_geometry.py` chạy bằng Python thuần; nếu cần xuất `.png` độ nét cao qua `export_png.py`, cài thêm Playwright Chromium.
+
 ---
 [← UI/UX Pro Max](ui-ux-pro-max.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Cua Ecosystem →](cua.md)

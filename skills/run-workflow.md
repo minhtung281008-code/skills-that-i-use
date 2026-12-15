@@ -58,5 +58,10 @@ risky = [r for r in findings if r["issues"]]
 print(f"Phát hiện {len(risky)} file cần xử lý.")
 ```
 
+## Cài đặt & Bắt đầu nhanh
+
+- **Không cần cài thêm:** `run-workflow` là **Built-in Skill** đi kèm tool `run_workflow` trong Antigravity.
+- **Cách kích hoạt:** Yêu cầu agent *"Viết và chạy workflow Python quét song song tất cả file trong `src/` bằng model `flash`, rồi tổng hợp kết quả theo JSON"* — agent sẽ tự nạp `run-workflow`, soạn script với `parallel`/`pipeline`/`agent` và trả về kết quả đã lọc.
+
 ---
 [← Antigravity Swarm](swarm.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Paperclip →](paperclip.md) · [So sánh 5 mô hình Đa tác tử →](../guides/combining-skills.md)

@@ -44,5 +44,22 @@ flowchart TB
 - Từ một Space nhỏ không GPU, gắn decorator `@app.function(gpu="nvidia"|"apple"|"H100", gpu_memory="16GB", ...)` rồi chạy `cua run train.py::train`.
 - Hệ thống tự chọn máy khỏe nhất qua `cua computers` (PC NVIDIA CUDA hoặc Mac Apple Silicon MLX), chỉ gửi ngược **giá trị trả về** của hàm vào `./cua-runs/<run>/`, hỗ trợ lưu checkpoint sống sót qua lỗi node (`cua.checkpoint.save`/`latest`), và tự hủy job khi Space cha dừng.
 
+## Cài đặt & Bắt đầu nhanh
+
+```bash
+# macOS (cài Cua Spaces + cua CLI)
+curl -fsSL https://cua.ai/install.sh | sh
+
+# Cua Driver độc lập (macOS / Linux)
+/bin/bash -c "$(curl -fsSL https://cua.ai/driver/install.sh)"
+```
+
+```powershell
+# Cua Driver độc lập trên Windows (PowerShell)
+irm https://cua.ai/driver/install.ps1 | iex
+```
+
+- **Nạp bộ 6 skill vào Antigravity:** Copy `cua-sandboxes`, `cua-spaces`, `cua-volume`, `gui-automation`, `jev-use`, `supercomputer` từ repo `trycua/cua` vào `~/.gemini/config/skills/` và cấu hình `cua mcp` nếu dùng Spaces/Volume.
+
 ---
 [← Diagram Design](diagram-design.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Smart OJT FPT Pack →](smart-ojt-fpt.md)

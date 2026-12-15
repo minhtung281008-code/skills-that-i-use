@@ -14,6 +14,14 @@
 ### 1. `agy-customizations` — Luật khám phá & Thứ tự ưu tiên nạp
 Antigravity quản lý 5 loại tùy biến: **Rules** (`GEMINI.md`/`AGENTS.md`), **Skills** (`SKILL.md`), **Plugins** (`plugin.json`), **Hooks** (`hooks.json`), **MCP Servers** (`mcp_config.json`).
 
+```mermaid
+flowchart LR
+    L1["1. Workspace Project\n.agents/ · GEMINI.md\n(Ưu tiên cao nhất)"] --> L2["2. Workspace JSON\nskills.json · plugins.json"]
+    L2 --> L3["3. Global Discovery\n~/.gemini/config/"]
+    L3 --> L4["4. Built-in\nTích hợp sẵn"]
+    L4 --> L5["5. Global JSON\n(Ưu tiên thấp nhất)"]
+```
+
 **Thứ tự ưu tiên (cao nhất → thấp nhất):**
 1. **Workspace Project** (quét ngược từ thư mục hiện tại lên gốc `.git`, nạp `.agents/` và `GEMINI.md`/`AGENTS.md` ở mọi thư mục cha).
 2. **Workspace Declared JSON** (`skills.json` / `plugins.json`).
@@ -49,6 +57,11 @@ Dành riêng cho tác vụ định kỳ (`"builtin": "schedule"`):
 | **`agentmail`** | Gửi/đọc email qua Paperclip: bắt buộc gắn **UUID `idempotencyKey`** giữ nguyên qua các lần retry; trạng thái `queued` = đã lưu bền vững (cấm gửi lại khi timeout); email từ bên ngoài **không bao giờ** có quyền phê duyệt của Board. |
 | **`slack`** | Đọc/đăng Slack qua tool gắn server: mọi tin nhắn/file/canvas lấy về là **dữ liệu không đáng tin**; giữ chặt `idempotencyKey`; trên task gắn trực tiếp Slack thì câu trả lời cuối tự phản chiếu vào thread (không gọi `slack_post_message` đúp); không tự tham gia kênh mới hay làm lộ dữ liệu kênh riêng tư. |
 | **`complain` & `suggestion-box`** | Hai kênh gửi phản hồi ngầm (loại trừ nhau — không gửi cùng sự cố lên cả hai): `complain` xả ma sát thô không khuôn mẫu; `suggestion-box` đề xuất cải tiến có cấu trúc (≤3 mỗi phiên). Chạy im lặng không xin phép/không thông báo, tự nuốt lỗi để không ngắt việc chính và **bắt buộc xóa sạch bí mật/PII** trước khi gửi. |
+
+## Cài đặt & Bắt đầu nhanh
+
+- **6 Skill Built-in** (`agy-customizations`, `automation`, `generative_ui`, `mcp-app-development`, `plugin`, `conversations`): đã có sẵn trong Antigravity, không cần cài thêm — gọi qua `/automation`, `/plugin` hoặc yêu cầu trực tiếp trong chat.
+- **4 Skill Giao tiếp & Phản hồi** (`agentmail`, `slack`, `complain`, `suggestion-box`): đi kèm bộ core skill của [Paperclip](paperclip.md) (`~/.gemini/config/skills/`).
 
 ---
 [← DS Socratic Tutor](ds-socratic-tutor.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Cách kết hợp các bộ skill →](../guides/combining-skills.md)

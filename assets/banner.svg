@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">Skills That I Use — AI Agent Skills Handbook</title>
+  <desc id="banner-desc">Clean overview banner for the 15 standalone AI Agent Skills guides covering coding discipline, multi-agent orchestration, codebase graphs, UI/UX, diagrams, and infrastructure.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#334155" stroke-opacity="0.28" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="280" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="280" rx="16" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="279" rx="16" fill="none" stroke="#334155" stroke-width="1"/>
+
+  <rect x="64" y="54" width="56" height="4" rx="2" fill="url(#accent)"/>
+  <text x="64" y="114" fill="#f8fafc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">Skills That I Use</text>
+  <text x="64" y="152" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="400">15 trang giải thích cơ chế thật · 4 bài tổng hợp · Kèm lệnh cài đặt nhanh</text>
+
+  <!-- 4 Pillar Pills -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="600">
+    <rect x="64" y="188" width="218" height="38" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.55"/>
+    <circle cx="84" cy="207" r="4.5" fill="#38bdf8"/>
+    <text x="98" y="212" fill="#e2e8f0">Kỷ luật &amp; Code (3)</text>
+
+    <rect x="298" y="188" width="218" height="38" rx="8" fill="#1e293b" stroke="#34d399" stroke-opacity="0.55"/>
+    <circle cx="318" cy="207" r="4.5" fill="#34d399"/>
+    <text x="332" y="212" fill="#e2e8f0">Đa tác tử (4)</text>
+
+    <rect x="532" y="188" width="256" height="38" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-opacity="0.55"/>
+    <circle cx="552" cy="207" r="4.5" fill="#fbbf24"/>
+    <text x="566" y="212" fill="#e2e8f0">Đồ thị · UI · Sơ đồ · Văn (4)</text>
+
+    <rect x="804" y="188" width="248" height="38" rx="8" fill="#1e293b" stroke="#f472b6" stroke-opacity="0.55"/>
+    <circle cx="824" cy="207" r="4.5" fill="#f472b6"/>
+    <text x="838" y="212" fill="#e2e8f0">Hạ tầng · BA · Built-in (4)</text>
+  </g>
+</svg>

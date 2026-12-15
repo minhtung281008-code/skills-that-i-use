@@ -10,7 +10,18 @@
 
 ---
 
-## Giải mã 5 cụm lớn trong 87 skill
+## Bản đồ 5 cụm lớn trong 87 skill
+
+```mermaid
+flowchart LR
+    Pack["Smart OJT FPT Pack\n(87 skills)"] --> C1["1. BA & SRS (~25)\nba-agent · BABOK\nWiegers SRS · ERD"]
+    Pack --> C2["2. Frontend Taste (~12)\ntaste-skill · soft-skill\nminimalist · brutalist · image-to-code"]
+    Pack --> C3["3. Agentic Flow (~34)\ngrill-me · ask-matt · loop-me\nharness-engineering · writing-for-agents"]
+    Pack --> C4["4. Hackathon 48h (~5)\nmultiagent-orchestration\nfast-prototype-nextjs · caddy"]
+    Pack --> C5["5. Core Ref (~5)\nagy-customizations\ngenerative_ui"]
+```
+
+## Giải mã chi tiết từng cụm
 
 ### Cụm 1: Phân tích Nghiệp vụ (BA), Tài liệu SRS & Mô hình Dữ liệu (~25 skill)
 Xây trên chuẩn **Karl Wiegers (*Software Requirements, 3rd Ed.*)**, **BABOK v3** và mẫu **FPT University SWP391 FA25**:
@@ -38,6 +49,20 @@ Xây trên chuẩn **Karl Wiegers (*Software Requirements, 3rd Ed.*)**, **BABOK 
 ### Cụm 4 & 5: Hackathon 48h & Tham chiếu lõi Antigravity (~10 skill)
 - **`multiagent-orchestration`:** Pipeline 6 agent (`Orchestrator → 4 Specialist song song qua Promise.allSettled → Synthesis → Hàm TypeScript computeScore() chấm điểm xác định`, cấm LLM tự bịa điểm 0–100) kèm retry lùi cấp số nhân có jitter.
 - Đi kèm `hackathon-ideation-blindspot`, `fast-prototype-nextjs`, `docker-deploy-caddy`, `iot-incident-resolution` và các bản sao cục bộ của skill lõi Antigravity.
+
+## Cài đặt & Bắt đầu nhanh
+
+Đây là bộ skill nội bộ đóng gói trong thư mục dự án (`smart-ojt-fpt/.agent/skills/`):
+
+```powershell
+# Dùng cho riêng 1 dự án (ưu tiên cao nhất trong Antigravity)
+Copy-Item -Recurse "smart-ojt-fpt\.agent\skills\*" ".agents\skills\"
+
+# Hoặc cài toàn cục cho mọi dự án trên máy
+Copy-Item -Recurse "smart-ojt-fpt\.agent\skills\*" "$HOME\.gemini\config\skills\"
+```
+
+- **Khuyến nghị:** Thay vì chép cả 87 skill một lúc gây loãng trigger, hãy chỉ chép đúng cụm bạn đang cần (vd: cụm BA/SRS khi làm đồ án, hoặc cụm `taste-skill` + `grill-me` + `harness-engineering` khi code sản phẩm).
 
 ---
 [← Cua Ecosystem](cua.md) · [Danh sách Skill](../README.md) · [Xem tiếp: DS Socratic Tutor →](ds-socratic-tutor.md)

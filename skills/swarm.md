@@ -71,5 +71,11 @@ Mặc định để trống `model` khi `add` để worker dùng cùng model v�
 3. `verifier` chạy test, phát hiện 1 ca biên lỗi → tag thẳng `@parser` kèm log lỗi; `parser` sửa xong báo lại; `verifier` xác nhận xanh rồi mới tag `@coordinator [done]`.
 4. Coordinator tích hợp nhánh từ 2 workspace `share` về nhánh chính, chạy kiểm tra cuối rồi mới `kill` dọn dẹp.
 
+## Cài đặt & Bắt đầu nhanh
+
+- **Không cần cài thêm:** `swarm`, `swarm_monitor` và `swarm_pane` được **tích hợp sẵn (Built-in)** trong Antigravity.
+- **Cách kích hoạt:** Chỉ cần gõ `/swarm <mô tả nhiệm vụ lớn>` trong khung chat — Coordinator sẽ tự chia phần việc, mở worker, gắn `monitor` và trả link mở bảng tin (Overview Board).
+- **Mẹo kiểm soát quota:** Chỉ bật `/swarm` khi bài toán tách được ≥3 nhánh độc lập rõ ràng; khi 1 worker hết quota, yêu cầu Coordinator đổi model sống (`swarm{action:"model"}`) thay vì `kill`.
+
 ---
 [← Agent Skills](agent-skills.md) · [Danh sách Skill](../README.md) · [Xem tiếp: Dynamic Workflows (`run-workflow`) →](run-workflow.md) · [So sánh 5 mô hình Đa tác tử →](../guides/combining-skills.md)
