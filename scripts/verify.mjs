@@ -78,6 +78,7 @@ for (const jsRel of [
   "docs/data.js",
   "docs/app.js",
   "packs/skill-conflict-auditor/scripts/audit-skills.mjs",
+  "scripts/build-llms-full.mjs",
 ]) {
   try {
     execFileSync(process.execPath, ["--check", path.join(ROOT, jsRel)], { stdio: "pipe" });
@@ -135,6 +136,18 @@ try {
   record("audit-skills.mjs --print-rules output", rulesOk, rulesOk ? "Markdown rules emitted" : "missing heading");
 } catch (err) {
   record("audit-skills.mjs smoke test on this repo", false, err.message);
+}
+
+// 4c. Verify llms-full.txt freshness
+try {
+  const out = execFileSync(
+    process.execPath,
+    [path.join(ROOT, "scripts/build-llms-full.mjs"), "--check"],
+    { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }
+  ).trim();
+  record("llms-full.txt freshness", true, out);
+} catch (err) {
+  record("llms-full.txt freshness", false, err.stderr?.toString().trim() || err.message);
 }
 
 // 5. Validate CSS token purity, Humanizer copy rules & WCAG structural markers

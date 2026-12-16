@@ -24,5 +24,6 @@ This repository is both a **human-readable AI Agent Skills handbook** and an **A
    - `docs/index.html` and `docs/data.js` MUST contain **0 em-dashes (`—`)** and **0 emojis as UI icons** (inline SVG only).
    - Preserve WCAG 2.2 AA landmarks (`skip-link`, `<main>`, `<nav>`, `<dialog>`, `:focus-visible`, `aria-live`, `prefers-reduced-motion`).
 3. **Verify Before Committing:**
+   - If you edited Markdown guides/skills/playbooks/templates, regenerate the single-file bundle: `node scripts/build-llms-full.mjs`.
    - Run `node scripts/verify.mjs` (zero dependencies; matches `.github/workflows/ci.yml`). All checks must print `[PASS]` with exit code `0`.
 4. **Writing Style:** Write clear, direct Vietnamese explanations of *how things work* (not brochure fluff). Avoid generic AI-slop fillers.

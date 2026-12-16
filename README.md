@@ -77,7 +77,7 @@ Mở **[`docs/index.html`](docs/index.html)** ngay trên trình duyệt *(hoặc
 | **[`examples/`](examples/web-build-walkthrough.md)** | Người dùng | Xem **bằng chứng thực tế**: nhật ký xây trang web `docs/` bằng 6 skill & số liệu đo xung đột thật trên 61 + 150 `SKILL.md`. |
 | **[`templates/`](#tài-liệu-tổng-hợp--mẫu-dùng-ngay)** | Người dùng | Copy nhanh mẫu `AGENTS.md`, `CONSTRAINTS.md`, `SKILL.md`, `SYSTEM_PROMPT.md` cho dự án mới. |
 | **[`docs/`](docs/index.html)** | Giao diện Web | Mở Interactive Skills Hub & Stack Generator thuần HTML/CSS/JS (GitHub Pages). |
-| [`SKILL.md`](SKILL.md) · [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) | **AI Agent** | Điểm vào để AI tự định tuyến (Progressive Disclosure) mà không tốn token đọc thừa. |
+| [`SKILL.md`](SKILL.md) · [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt) | **AI Agent** | Điểm vào cho AI: định tuyến nhẹ (`SKILL.md`/`llms.txt`) hoặc kéo-thả 1 tệp duy nhất (`llms-full.txt`) vào Claude.ai / ChatGPT / Gemini web. |
 | [`packs/`](packs/skill-conflict-auditor/SKILL.md) · [`scripts/`](scripts/verify.mjs) | **AI & CI** | Skill tự chế `skill-conflict-auditor` và bộ kiểm chứng tự động `node scripts/verify.mjs` chạy trên GitHub Actions. |
 
 ---
