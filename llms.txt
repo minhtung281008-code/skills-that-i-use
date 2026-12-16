@@ -1,0 +1,50 @@
+# Skills That I Use
+
+> Curated AI Agent Skills knowledge base, Meta-Router skill (`SKILL.md`), 5 end-to-end playbooks, and interactive web hub.
+
+## Entrypoints for AI Agents
+- [SKILL.md](SKILL.md): Installable Meta-Router skill with progressive disclosure routing, fallback rules, and conflict-resolution laws.
+- [AGENTS.md](AGENTS.md): Repository map and verification rules for agents operating on this repo.
+- [README.md](README.md): Human-readable overview and quick index.
+
+## 15 Standalone Skill Guides (`skills/`)
+- [skills/superpowers.md](skills/superpowers.md): Behavioral-compliance OS (15 skills: brainstorming hard-gate, writing-plans, worktrees, SDD 5-round fix loop, TDD Iron Law, 4-phase systematic debugging).
+- [skills/agent-skills.md](skills/agent-skills.md): Addy Osmani's 26 senior engineering skills across DEFINE-PLAN-BUILD-VERIFY-REVIEW-SHIP (interview-me, CONSTRAINTS.md, doubt-driven cross-model review, WCAG, OWASP, rollout).
+- [skills/ponytail.md](skills/ponytail.md): Lazy Senior Dev (6 skills: 6-rung decision ladder, 6-axis review, whole-repo audit, shortcut: debt ledger).
+- [skills/swarm.md](skills/swarm.md): Antigravity Swarm (shared message board, @mention wakeups, #seq citations, 1:2-4 verifier ratio, stall monitor, live model switching).
+- [skills/run-workflow.md](skills/run-workflow.md): Python orchestration-as-code (agent, parallel, pipeline, phase, call_tool, trajectory, JSON Schema finish).
+- [skills/paperclip.md](skills/paperclip.md): AI Company Control Plane (heartbeats, atomic checkout, Board approvals, budgets, pc CLI fenced leases, 3-layer PARA memory).
+- [skills/open-sdlc.md](skills/open-sdlc.md): Stateless 12+ role software team on GitHub/GitLab (PRD, contract-first design, offline QA sandbox, head-pinned Merge Steward).
+- [skills/graphify.md](skills/graphify.md): Code & docs knowledge graph (free AST + cached semantic extraction, Leiden communities, God Nodes, def/callers/path/query/explain/reflect).
+- [skills/ui-ux-pro-max.md](skills/ui-ux-pro-max.md): Local Python BM25 design intelligence (80 styles, 194 palettes, 23 stacks), 3-layer CSS/DTCG tokens, slides, banners, logos.
+- [skills/diagram-design.md](skills/diagram-design.md): 54 editorial diagram types, Mermaid/Draw.io/Excalidraw/PlantUML import, self_check.py and verify_geometry.py pixel gates.
+- [skills/humanizer.md](skills/humanizer.md): 6-category / 26-pattern AI writing detector with 2-pass rewrite and fact-preservation self-audit.
+- [skills/cua.md](skills/cua.md): Disposable Sandboxes, persistent visible Spaces, versioned Cua Volume with Secret Scanner, GUI automation, TypeSafe Jev, GPU supercomputer.
+- [skills/smart-ojt-fpt.md](skills/smart-ojt-fpt.md): 87 skills in 5 clusters (Karl Wiegers/FPT SWP391 BA/SRS/ERD, Frontend Taste anti-slop, grill-me, harness-engineering, hackathon).
+- [skills/ds-socratic-tutor.md](skills/ds-socratic-tutor.md): Vietnamese 3-tier Socratic hint ladder for Python & SQL self-study without spoiling solutions.
+- [skills/antigravity-builtin.md](skills/antigravity-builtin.md): Antigravity built-ins (agy-customizations, automation, generative_ui, mcp-app-development, plugin, conversations) + agentmail & slack.
+
+## 5 End-to-End Playbooks (`playbooks/`)
+- [playbooks/README.md](playbooks/README.md): Quick situation picker for all 5 playbooks.
+- [playbooks/01-khoi-tao-du-an-moi.md](playbooks/01-khoi-tao-du-an-moi.md): Greenfield project workflow from interview-me to shipping.
+- [playbooks/02-doc-hieu-codebase-la.md](playbooks/02-doc-hieu-codebase-la.md): Onboarding to an unfamiliar codebase in 15 minutes with Graphify + Ponytail.
+- [playbooks/03-lam-do-an-ba-va-ui.md](playbooks/03-lam-do-an-ba-va-ui.md): Full BA/SRS/ERD to verified WCAG UI workflow.
+- [playbooks/04-debug-va-review-truoc-merge.md](playbooks/04-debug-va-review-truoc-merge.md): Root-cause debugging, Prove-It TDD, cross-model doubt, and dual review.
+- [playbooks/05-viet-tai-lieu-va-ve-so-do.md](playbooks/05-viet-tai-lieu-va-ve-so-do.md): Publication-grade diagrams, slides, and humanized prose.
+
+## Cross-Cutting Guides & Case Study (`guides/` & `examples/`)
+- [guides/installation-cheatsheet.md](guides/installation-cheatsheet.md): Verified 1-page copy-paste install commands for all 15 skills.
+- [guides/combining-skills.md](guides/combining-skills.md): Conflict-free Superpowers + Agent Skills pipeline and 5-way multi-agent decision matrix.
+- [guides/designing-skills.md](guides/designing-skills.md): SKILL.md design patterns distilled from 352 production skills across 6 AI labs.
+- [guides/coding-agents-architecture.md](guides/coding-agents-architecture.md): Architecture comparison of Claude Code, Codex, Antigravity, and Cursor.
+- [guides/prompt-engineering-patterns.md](guides/prompt-engineering-patterns.md): Production prompt engineering patterns (XML/Markdown, anti-hallucination, anti-slop, system reminders).
+- [examples/web-build-walkthrough.md](examples/web-build-walkthrough.md): Real end-to-end case study of building docs/ with 6 skills including real verification failure and fix.
+
+## Reusable Templates (`templates/`)
+- [templates/SKILL.template.md](templates/SKILL.template.md): Progressive-disclosure SKILL.md starter.
+- [templates/SYSTEM_PROMPT.template.md](templates/SYSTEM_PROMPT.template.md): Production AI system prompt starter.
+- [templates/AGENTS.template.md](templates/AGENTS.template.md): Anti-conflict AGENTS.md starter for projects using multiple skill packs.
+- [templates/CONSTRAINTS.template.md](templates/CONSTRAINTS.template.md): Mechanical quality contract (Floor, Enforced checks, Ratchets, Expiring exceptions).
+
+## Interactive Web App (`docs/`)
+- [docs/index.html](docs/index.html): Static GitHub Pages web hub (0 external JS dependencies, 3-layer CSS tokens, WCAG 2.2 AA).

@@ -6,6 +6,16 @@
 
 👉 Muốn cài nhanh toàn bộ stack lên máy mới? Xem **[Cheatsheet cài đặt nhanh 1 trang](guides/installation-cheatsheet.md)** · Muốn copy prompt chạy việc ngay? Xem **[5 Playbooks thực chiến](playbooks/README.md)**.
 
+### Cho AI cài và chạy trực tiếp repo này (Meta-Router Skill)
+Repo này không chỉ để người đọc — nó còn là một **Meta-Router Skill** cài trực tiếp cho AI Coding Agents (Antigravity, Claude Code, Cursor, Codex, Gemini CLI):
+
+```bash
+npx skills add minhtung281008-code/skills-that-i-use
+```
+
+- **[`SKILL.md`](SKILL.md):** Bộ định tuyến Progressive Disclosure — AI tự phân loại yêu cầu, chỉ nạp đúng 1 Playbook + 1–2 hướng dẫn cần thiết, ưu tiên gọi skill gốc nếu đã cài hoặc tự áp dụng luật cốt lõi + gợi ý lệnh cài.
+- **[`AGENTS.md`](AGENTS.md)** & **[`llms.txt`](llms.txt):** Bản đồ điều hướng gọn cho AI đọc trong 1 lượt mà không tốn token quét cả repo.
+
 ### Interactive Web Hub (`docs/` — sẵn sàng bật GitHub Pages)
 Repo đi kèm một **trang web tra cứu tương tác** trong [`docs/`](docs/index.html) (thuần HTML/CSS/JS, 0 thư viện ngoài) được xây bằng chính các skill trong repo (`ui-ux-pro-max` BM25 + 3-layer CSS tokens, `design-taste-frontend`, `ponytail`, `accessibility-engineering`, `humanizer`):
 - Tìm kiếm tức thời (`/` hoặc `Ctrl+K`) & lọc 15 skill kèm modal xem cơ chế + copy lệnh cài 1-click.
@@ -70,4 +80,4 @@ Repo đi kèm một **trang web tra cứu tương tác** trong [`docs/`](docs/in
 - **[Nghệ thuật thiết kế `SKILL.md` chuẩn](guides/designing-skills.md)** — Đúc kết từ 352 `SKILL.md` của 6 hãng lớn (Progressive Disclosure 3 tầng, viết trigger, độ tự do theo rủi ro).
 - **[So sánh kiến trúc 4 Coding Agent](guides/coding-agents-architecture.md)** — Đối chiếu Claude Code, OpenAI Codex, Google Antigravity và Cursor.
 - **[Prompt Engineering Patterns thực chiến](guides/prompt-engineering-patterns.md)** — XML/Markdown, chống hallucination, chống AI-slop, kiểm soát reasoning và tiêm System Reminder an toàn.
-- **Mẫu dùng ngay:** [`templates/SKILL.template.md`](templates/SKILL.template.md) · [`templates/SYSTEM_PROMPT.template.md`](templates/SYSTEM_PROMPT.template.md)
+- **Mẫu dùng ngay:** [`templates/SKILL.template.md`](templates/SKILL.template.md) · [`templates/SYSTEM_PROMPT.template.md`](templates/SYSTEM_PROMPT.template.md) · [`templates/AGENTS.template.md`](templates/AGENTS.template.md) · [`templates/CONSTRAINTS.template.md`](templates/CONSTRAINTS.template.md)
