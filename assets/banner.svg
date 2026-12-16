@@ -22,7 +22,7 @@
 
   <rect x="64" y="54" width="56" height="4" rx="2" fill="url(#accent)"/>
   <text x="64" y="114" fill="#f8fafc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">Skills That I Use</text>
-  <text x="64" y="152" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="400">15 trang giải thích cơ chế thật · 4 bài tổng hợp · Kèm lệnh cài đặt nhanh</text>
+  <text x="64" y="152" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="400">15 trang skill riêng biệt · 5 playbook thực chiến · 5 guides &amp; lệnh cài nhanh</text>
 
   <!-- 4 Pillar Pills -->
   <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="600">

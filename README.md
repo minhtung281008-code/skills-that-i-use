@@ -4,7 +4,7 @@
 
 > Bộ sưu tập các **AI Agent Skills** mình đang sử dụng — **mỗi skill được tách thành một trang riêng biệt**, trình bày đồng nhất *(Nó giải quyết gì · Sơ đồ & cơ chế bên trong · Ví dụ thực tế · Lệnh cài đặt nhanh)* để **mở lên là hiểu ngay và cài được luôn**.
 
-👉 Muốn cài nhanh toàn bộ stack lên máy mới? Xem **[Cheatsheet cài đặt nhanh 1 trang](guides/installation-cheatsheet.md)**.
+👉 Muốn cài nhanh toàn bộ stack lên máy mới? Xem **[Cheatsheet cài đặt nhanh 1 trang](guides/installation-cheatsheet.md)** · Muốn copy prompt chạy việc ngay? Xem **[5 Playbooks thực chiến](playbooks/README.md)**.
 
 ---
 
@@ -40,6 +40,18 @@
 | **[Smart OJT FPT Pack](skills/smart-ojt-fpt.md)** | Bộ 87 skill thực chiến chia 5 cụm: phân tích nghiệp vụ BA/SRS/ERD chuẩn Karl Wiegers & FPT SWP391, Frontend Taste chống slop, `grill-me` và Harness Engineering. | 87 skill |
 | **[DS Socratic Tutor](skills/ds-socratic-tutor.md)** | Gia sư Socratic tự học Python & SQL: hướng dẫn theo thang gợi ý 3 tầng, cấm tuyệt đối lộ lời giải hoàn chỉnh ở lượt đầu. | 1 skill |
 | **[Antigravity Built-in & Comms](skills/antigravity-builtin.md)** | Các skill lõi vận hành Antigravity (`agy-customizations`, `automation`, `generative_ui`, `mcp-app-development`, `plugin`, `conversations`) cùng `agentmail` & `slack`. | 10 skill |
+
+---
+
+## 5 Playbooks thực chiến — Copy prompt dùng ngay (`playbooks/`)
+
+| Tình huống công việc | Playbook từng bước |
+| :--- | :--- |
+| Khởi tạo tính năng / dự án mới bài bản từ đầu | **[01 — Khởi tạo & xây dựng dự án mới](playbooks/01-khoi-tao-du-an-moi.md)** |
+| Nhận bàn giao & đọc hiểu repo lạ hàng trăm file | **[02 — Đọc hiểu codebase lạ trong 15 phút](playbooks/02-doc-hieu-codebase-la.md)** |
+| Làm đồ án / sản phẩm trọn gói từ BA/SRS đến UI | **[03 — Làm đồ án từ BA/SRS đến giao diện UI](playbooks/03-lam-do-an-ba-va-ui.md)** |
+| Gặp bug khó & Review gắt trước khi merge PR | **[04 — Debug bug khó & Review trước merge](playbooks/04-debug-va-review-truoc-merge.md)** |
+| Viết tài liệu kỹ thuật, slide & vẽ sơ đồ chuẩn xuất bản | **[05 — Viết tài liệu & vẽ sơ đồ xuất bản](playbooks/05-viet-tai-lieu-va-ve-so-do.md)** |
 
 ---
 
