@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills That I Use | Interactive AI Agent Skills Hub</title>
+  <meta name="description" content="Tra cứu nhanh 15 hệ AI Agent Skills, chọn combo skill theo bài toán, copy lệnh cài đặt và 5 Playbooks thực chiến.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">SK</span>
+        <span>Skills That I Use</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#advisor">Chọn combo</a>
+        <a href="#explorer">15 Skills</a>
+        <a href="#playbooks">5 Playbooks</a>
+        <a href="#matrix">Đa tác tử</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Đổi giao diện sáng tối">
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span id="theme-label">Tối</span>
+        </button>
+        <a class="icon-btn" href="https://github.com/minhtung281008-code/skills-that-i-use" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-kicker">Interactive AI Agent Skills Hub</span>
+          <h1>Hiểu cơ chế thật, chọn đúng skill và copy prompt chạy ngay.</h1>
+          <p class="hero-lead">Toàn bộ 15 hệ skill thực chiến, 5 playbook từng bước và bảng chọn mô hình đa tác tử trong một giao diện tra cứu nhanh.</p>
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label class="skip-link" for="skill-search">Tìm kiếm skill theo tên, công dụng hoặc từ khóa</label>
+            <input id="skill-search" class="search-input" type="search" placeholder="Tìm skill: graphify, superpowers, swarm, tdd, erd, a11y..." autocomplete="off">
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+        </div>
+
+        <div class="hero-stats" aria-label="Tổng quan kho kiến thức">
+          <div class="stat-cell">
+            <span class="stat-num">15</span>
+            <span class="stat-label">Hệ skill riêng biệt</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num">5</span>
+            <span class="stat-label">Playbooks copy-paste</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num">352</span>
+            <span class="stat-label">SKILL.md đã phân tích</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Thư viện JS ngoài</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="advisor" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Chọn nhanh theo bài toán bạn đang gặp</h2>
+            <p class="section-sub">Bấm một tình huống bên trái để xem combo skill không xung đột kèm prompt khởi động.</p>
+          </div>
+        </div>
+
+        <div class="wizard-layout">
+          <div id="wizard-options" class="wizard-options" role="group" aria-label="Các tình huống công việc"></div>
+          <div id="wizard-panel" class="wizard-panel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Khám phá 15 hệ Skill</h2>
+            <p class="section-sub">Bấm vào từng thẻ để đọc cơ chế bên trong, ranh giới nên/không nên dùng và copy lệnh cài đặt.</p>
+          </div>
+          <span id="result-count" class="result-count" aria-live="polite">Hiển thị 15 / 15 skill</span>
+        </div>
+
+        <div class="filter-bar">
+          <div id="category-tabs" class="filter-tabs" role="group" aria-label="Lọc theo nhóm skill"></div>
+        </div>
+
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <section id="playbooks" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">5 Playbooks thực chiến từng bước</h2>
+            <p class="section-sub">Chọn một kịch bản, đánh dấu tiến độ từng bước (tự lưu trên trình duyệt) và copy prompt dùng ngay.</p>
+          </div>
+        </div>
+
+        <div id="playbook-tabs" class="playbook-tabs" role="tablist" aria-label="Danh sách 5 Playbooks"></div>
+        <div id="playbook-board" class="playbook-board" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <section id="matrix" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Ma trận chọn 5 mô hình Đa tác tử</h2>
+            <p class="section-sub">So sánh nhanh để không dùng dao mổ trâu cho việc nhỏ và không bị nghẽn khi làm việc lớn.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Mô hình</th>
+                <th>Cách vận hành</th>
+                <th>Giao tiếp</th>
+                <th>Độ bền trạng thái</th>
+                <th>Kiểm soát người thật</th>
+                <th>Chi phí / Hạ tầng</th>
+                <th>Chọn khi nào</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>Skills That I Use</strong> · Kho tra cứu thực chiến cho AI Coding Agents.
+        </div>
+        <div>
+          <a href="https://github.com/minhtung281008-code/skills-that-i-use/blob/main/guides/installation-cheatsheet.md" target="_blank" rel="noopener noreferrer">Cheatsheet cài đặt</a>
+          ·
+          <a href="https://github.com/minhtung281008-code/skills-that-i-use/blob/main/guides/combining-skills.md" target="_blank" rel="noopener noreferrer">Cách ghép skill</a>
+          ·
+          <a href="https://github.com/minhtung281008-code/skills-that-i-use/blob/main/guides/designing-skills.md" target="_blank" rel="noopener noreferrer">Thiết kế SKILL.md</a>
+        </div>
+      </div>
+      <div class="built-strip" aria-label="Các skill đã dùng để xây trang web này">
+        <span>Trang web này được xây bằng chính các skill trong repo:</span>
+        <span class="pill">ui-ux-pro-max (BM25 + 3-layer tokens)</span>
+        <span class="pill">design-taste-frontend</span>
+        <span class="pill">ponytail (0 JS deps)</span>
+        <span class="pill">accessibility-engineering</span>
+        <span class="pill">humanizer</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="skill-dialog" class="skill-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <div>
+        <span id="dialog-category" class="skill-cat"></span>
+        <h2 id="dialog-title"></h2>
+      </div>
+      <button id="dialog-close" class="icon-btn" type="button" aria-label="Đóng cửa sổ chi tiết">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        <span>Đóng</span>
+      </button>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

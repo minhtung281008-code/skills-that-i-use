@@ -6,6 +6,13 @@
 
 👉 Muốn cài nhanh toàn bộ stack lên máy mới? Xem **[Cheatsheet cài đặt nhanh 1 trang](guides/installation-cheatsheet.md)** · Muốn copy prompt chạy việc ngay? Xem **[5 Playbooks thực chiến](playbooks/README.md)**.
 
+### Interactive Web Hub (`docs/` — sẵn sàng bật GitHub Pages)
+Repo đi kèm một **trang web tra cứu tương tác** trong [`docs/`](docs/index.html) (thuần HTML/CSS/JS, 0 thư viện ngoài) được xây bằng chính các skill trong repo (`ui-ux-pro-max` BM25 + 3-layer CSS tokens, `design-taste-frontend`, `ponytail`, `accessibility-engineering`, `humanizer`):
+- Tìm kiếm tức thời (`/` hoặc `Ctrl+K`) & lọc 15 skill kèm modal xem cơ chế + copy lệnh cài 1-click.
+- **Wizard chọn combo skill** theo bài toán + cảnh báo xung đột + copy prompt khởi động.
+- **5 Playbooks tương tác** có checklist tiến độ tự lưu trên trình duyệt + bảng so sánh 5 mô hình đa tác tử + Light/Dark mode.
+- **Bật live trên GitHub Pages (2 bước):** Vào `Settings → Pages → Source: Deploy from a branch → Branch: main / Folder: /docs → Save` để mở trực tiếp tại `https://minhtung281008-code.github.io/skills-that-i-use/`.
+
 ---
 
 ## Toàn bộ 15 Skill riêng biệt (`skills/`)

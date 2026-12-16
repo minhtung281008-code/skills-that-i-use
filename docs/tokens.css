@@ -1,0 +1,137 @@
+/* ==========================================================================
+   3-Layer Design Token Architecture (ui-ux-pro-max BM25 + design-system)
+   Layer 1: Primitives -> Layer 2: Semantic (Light / Dark) -> Layer 3: Component
+   ========================================================================== */
+
+/* === LAYER 1: PRIMITIVES === */
+:root {
+  --p-white: #ffffff;
+  --p-slate-50: #f8fafc;
+  --p-slate-100: #eaeff3;
+  --p-slate-200: #e2e8f0;
+  --p-slate-300: #cbd5e1;
+  --p-slate-400: #94a3b8;
+  --p-slate-500: #64748b;
+  --p-slate-600: #475569;
+  --p-slate-700: #334155;
+  --p-slate-800: #1e293b;
+  --p-slate-900: #0f172a;
+  --p-slate-950: #090e1a;
+
+  --p-blue-50: #eff6ff;
+  --p-blue-400: #60a5fa;
+  --p-blue-500: #3b82f6;
+  --p-blue-600: #2563eb;
+  --p-blue-700: #1d4ed8;
+  --p-blue-950: #172554;
+
+  --p-emerald-50: #ecfdf5;
+  --p-emerald-400: #34d399;
+  --p-emerald-600: #059669;
+  --p-emerald-700: #047857;
+  --p-emerald-950: #022c22;
+
+  --p-amber-50: #fffbeb;
+  --p-amber-400: #fbbf24;
+  --p-amber-700: #b45309;
+  --p-amber-950: #451a03;
+
+  --p-red-50: #fef2f2;
+  --p-red-500: #ef4444;
+  --p-red-600: #dc2626;
+  --p-red-950: #450a0a;
+
+  --p-font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --p-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --transition-fast: 160ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* === LAYER 2: SEMANTIC (LIGHT DEFAULT) === */
+:root {
+  --color-bg: var(--p-slate-50);
+  --color-surface: var(--p-white);
+  --color-surface-subtle: var(--p-slate-100);
+  --color-text: var(--p-slate-800);
+  --color-text-strong: var(--p-slate-900);
+  --color-text-muted: var(--p-slate-600);
+  --color-border: var(--p-slate-200);
+  --color-border-strong: var(--p-slate-300);
+
+  --color-accent: var(--p-blue-600);
+  --color-accent-hover: var(--p-blue-700);
+  --color-accent-soft: var(--p-blue-50);
+  --color-on-accent: var(--p-white);
+
+  --color-success: var(--p-emerald-700);
+  --color-success-soft: var(--p-emerald-50);
+  --color-warning: var(--p-amber-700);
+  --color-warning-soft: var(--p-amber-50);
+  --color-danger: var(--p-red-600);
+  --color-danger-soft: var(--p-red-50);
+
+  --color-code-bg: var(--p-slate-900);
+  --color-code-text: var(--p-slate-100);
+  --color-backdrop: rgba(15, 23, 42, 0.56);
+  --color-ring: var(--p-blue-600);
+}
+
+/* === LAYER 2: SEMANTIC (DARK MODE) === */
+[data-theme="dark"] {
+  --color-bg: var(--p-slate-950);
+  --color-surface: var(--p-slate-900);
+  --color-surface-subtle: var(--p-slate-800);
+  --color-text: var(--p-slate-200);
+  --color-text-strong: var(--p-white);
+  --color-text-muted: var(--p-slate-400);
+  --color-border: var(--p-slate-800);
+  --color-border-strong: var(--p-slate-700);
+
+  --color-accent: var(--p-blue-500);
+  --color-accent-hover: var(--p-blue-400);
+  --color-accent-soft: var(--p-blue-950);
+  --color-on-accent: var(--p-white);
+
+  --color-success: var(--p-emerald-400);
+  --color-success-soft: var(--p-emerald-950);
+  --color-warning: var(--p-amber-400);
+  --color-warning-soft: var(--p-amber-950);
+  --color-danger: var(--p-red-500);
+  --color-danger-soft: var(--p-red-950);
+
+  --color-code-bg: var(--p-slate-950);
+  --color-code-text: var(--p-slate-100);
+  --color-backdrop: rgba(2, 6, 23, 0.78);
+  --color-ring: var(--p-blue-400);
+}
+
+/* === LAYER 3: COMPONENT TOKENS === */
+:root {
+  --header-bg: var(--color-surface);
+  --header-border: var(--color-border);
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-border-hover: var(--color-accent);
+  --card-padding: var(--space-5);
+  --btn-height: 40px;
+  --btn-padding-x: var(--space-4);
+  --input-bg: var(--color-surface);
+  --input-border: var(--color-border-strong);
+  --container-max: 1180px;
+}
