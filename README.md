@@ -7,30 +7,77 @@
 
 # Skills That I Use
 
-> Bộ sưu tập các **AI Agent Skills** mình đang sử dụng — **mỗi skill được tách thành một trang riêng biệt**, trình bày đồng nhất *(Nó giải quyết gì · Sơ đồ & cơ chế bên trong · Ví dụ thực tế · Lệnh cài đặt nhanh)* để **mở lên là hiểu ngay và cài được luôn**.
+> Kho **AI Agent Skills** thực chiến giúp AI Coding Agent (Antigravity, Claude Code, Cursor, Codex, Gemini CLI) làm việc bài bản như một kỹ sư có kỷ luật — thay vì code vội, bỏ test và viết văn sáo rỗng.
 
-👉 Muốn cài nhanh toàn bộ stack lên máy mới? Xem **[Cheatsheet cài đặt nhanh 1 trang](guides/installation-cheatsheet.md)** · Muốn copy prompt chạy việc ngay? Xem **[5 Playbooks thực chiến](playbooks/README.md)**.
+---
 
-### Cho AI cài và chạy trực tiếp repo này (Meta-Router Skill)
-Repo này không chỉ để người đọc — nó còn là một **Meta-Router Skill** cài trực tiếp cho AI Coding Agents (Antigravity, Claude Code, Cursor, Codex, Gemini CLI):
+## Hiểu trong 30 giây: Skill là gì và khác gì chat bình thường?
 
+Một **Skill** là một tệp hướng dẫn ngắn (`SKILL.md`, đôi khi kèm script kiểm tra thật) chỉ tự nạp vào ngữ cảnh khi bạn gặp đúng tình huống — giống như gắn thêm "tay nghề chuyên môn" cho AI.
+
+| Bạn yêu cầu | AI chat bình thường | AI có gắn đúng Skill |
+| :--- | :--- | :--- |
+| *"Thêm tính năng xuất PDF"* | Nhảy vào viết 300 dòng code ngay, hay bỏ qua test và ca biên | Hỏi chốt phạm vi → viết Design Doc chờ duyệt → viết test đỏ trước rồi mới code (**Superpowers**) |
+| *"Hiểu hộ repo 300 file này"* | `grep` mò mẫm tốn hàng chục nghìn token, dễ sót cầu nối | Dựng đồ thị AST miễn phí, chỉ ra God Nodes & đường gọi hàm trong vài chục token (**Graphify**) |
+| *"Làm giúp nút chọn ngày"* | Tự kéo thêm thư viện ngoài hoặc viết 335 dòng lịch thủ công | Tận dụng `Input` sẵn có của repo + date picker trình duyệt chỉ trong 10 dòng (**Ponytail**) |
+
+---
+
+## Bắt đầu trong 3 phút (Chọn 1 trong 3 lối đi)
+
+> [!TIP]
+> **Đừng cài cả 15 bộ cùng lúc!** Cài quá nhiều skill ngay từ đầu sẽ làm loãng trigger và gây xung đột quy tắc. Hãy chọn **1 lối đi** phù hợp nhất với bạn bên dưới.
+
+### Lối 1 — Bạn mới tinh, muốn cài "Starter Pack 3 bộ" dễ thấy hiệu quả nhất
+Cài đúng 3 bộ bổ trợ nhau hoàn hảo (Kỷ luật code + Hiểu codebase + Viết gọn/tự nhiên):
 ```bash
+npx skills add obra/superpowers          # 1. Kỷ luật thiết kế, TDD, debug gốc rễ
+npx skills add addyosmani/agent-skills   # 2. Chuẩn senior (CONSTRAINTS.md, bảo mật, WCAG)
+npx skills add blader/humanizer          # 3. Gỡ 26 dấu hiệu văn AI khi viết README/tài liệu
+```
+*(Muốn đọc codebase lớn nhanh, cài thêm `uv tool install graphifyy && graphify install`.)*
+
+<details>
+<summary><strong>Bấm để xem nhanh 1 prompt mẫu copy-paste chạy thử ngay (không cần mở file khác)</strong></summary>
+
+```text
+Mình muốn xây [mô tả tính năng trong 1–2 câu].
+1. Trước tiên hỏi mình từng câu một kèm giả định của bạn tới khi rõ phạm vi (bắt buộc có mục Out of Scope).
+2. Khảo sát codebase rồi đề xuất 2–3 hướng thiết kế kèm đánh đổi và viết Design Doc.
+3. Tuyệt đối chưa viết code cho tới khi mình duyệt bản thiết kế.
+```
+→ Xem thêm 4 kịch bản thực chiến khác trong **[5 Playbooks copy-paste](playbooks/README.md)**.
+</details>
+
+### Lối 2 — Bạn muốn cho AI cài & tự điều phối repo này ngay
+```bash
+# Cài Meta-Router Skill: AI tự chọn đúng Playbook & tránh xung đột
 npx skills add minhtung281008-code/skills-that-i-use
+
+# Kiểm tra ngay xem máy bạn có đang bị trùng tên / xung đột skill nào không (0 dependency)
+node packs/skill-conflict-auditor/scripts/audit-skills.mjs
 ```
 
-- **[`SKILL.md`](SKILL.md):** Bộ định tuyến Progressive Disclosure — AI tự phân loại yêu cầu, chỉ nạp đúng 1 Playbook + 1–2 hướng dẫn cần thiết, ưu tiên gọi skill gốc nếu đã cài hoặc tự áp dụng luật cốt lõi + gợi ý lệnh cài.
-- **[`packs/skill-conflict-auditor/`](packs/skill-conflict-auditor/SKILL.md):** Skill công cụ tự chế kèm script 0-dependency (`node packs/skill-conflict-auditor/scripts/audit-skills.mjs`) quét trùng tên skill, chồng chéo vai trò và file `SKILL.md` vượt 500 dòng trên máy bạn.
-- **[`AGENTS.md`](AGENTS.md)** & **[`llms.txt`](llms.txt):** Bản đồ điều hướng gọn cho AI đọc trong 1 lượt mà không tốn token quét cả repo.
+### Lối 3 — Bạn thích bấm giao diện web trực quan thay vì đọc Markdown
+Mở **[`docs/index.html`](docs/index.html)** ngay trên trình duyệt *(hoặc bật GitHub Pages: `Settings → Pages → main / docs` → mở tại `https://minhtung281008-code.github.io/skills-that-i-use/`)*:
+- **Tìm kiếm nhanh (`/` hoặc `Ctrl+K`)** & xem cơ chế của 15 skill kèm nút copy lệnh cài 1-click.
+- **Wizard chọn combo skill** theo đúng bài toán bạn đang gặp.
+- **Trình tạo Stack & Config (`#generator`):** Tick chọn skill + ngôn ngữ dự án → tự cảnh báo xung đột → tải 1-click `AGENTS.md`, `CONSTRAINTS.md` và script cài `install.ps1`/`install.sh`.
 
-### Interactive Web Hub (`docs/` — sẵn sàng bật GitHub Pages)
-Repo đi kèm một **trang web tra cứu tương tác** trong [`docs/`](docs/index.html) (thuần HTML/CSS/JS, 0 thư viện ngoài) được xây bằng chính các skill trong repo (`ui-ux-pro-max` BM25 + 3-layer CSS tokens, `design-taste-frontend`, `ponytail`, `accessibility-engineering`, `humanizer`):
-- Tìm kiếm tức thời (`/` hoặc `Ctrl+K`) & lọc 15 skill kèm modal xem cơ chế + copy lệnh cài 1-click.
-- **Wizard chọn combo skill** theo bài toán + cảnh báo xung đột + copy prompt khởi động.
-- **5 Playbooks tương tác** có checklist tiến độ tự lưu trên trình duyệt + bảng so sánh 5 mô hình đa tác tử + Light/Dark mode.
-- **Trình tạo Stack & File cấu hình tự động (`#generator`):** Tick chọn skill & ngôn ngữ dự án → tự phát hiện xung đột → copy hoặc tải 1-click `AGENTS.md`, `CONSTRAINTS.md` và script cài `install.ps1`/`install.sh`.
-- **Kiểm chứng tự động bằng CI:** Chạy `node scripts/verify.mjs` (0 dependency) trên mọi commit/PR — xem thêm [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Bật live trên GitHub Pages (2 bước):** Vào `Settings → Pages → Source: Deploy from a branch → Branch: main / Folder: /docs → Save` để mở trực tiếp tại `https://minhtung281008-code.github.io/skills-that-i-use/`.
-- **Xem hậu trường & số liệu đo thật (`examples/`):** **[Case Study: Xây `docs/` bằng 6 skill thực tế](examples/web-build-walkthrough.md)** · **[Benchmark: Kiểm toán xung đột 61 + 150 SKILL.md thật](examples/skill-audit-benchmark.md)**.
+---
+
+## Bản đồ repo: Không cần tự đi mò file
+
+| Thư mục / Tệp | Dành cho ai? | Vào đây khi bạn muốn... |
+| :--- | :---: | :--- |
+| **[`playbooks/`](playbooks/README.md)** | Người dùng | **Copy prompt làm việc ngay** theo 5 tình huống thật (dự án mới, đọc repo lạ, làm đồ án BA+UI, debug/review, viết tài liệu/sơ đồ). |
+| **[`skills/`](#toàn-bộ-15-skill-riêng-biệt-skills)** | Người dùng | **Hiểu cơ chế thật** của từng skill riêng lẻ (1 file = 1 hệ skill, có sơ đồ luồng, ví dụ & lệnh cài). |
+| **[`guides/`](#tài-liệu-tổng-hợp--mẫu-dùng-ngay)** | Người dùng | Xem bảng cài nhanh 1 trang, cách ghép skill không xung đột, hoặc học cách tự viết `SKILL.md` & System Prompt. |
+| **[`examples/`](examples/web-build-walkthrough.md)** | Người dùng | Xem **bằng chứng thực tế**: nhật ký xây trang web `docs/` bằng 6 skill & số liệu đo xung đột thật trên 61 + 150 `SKILL.md`. |
+| **[`templates/`](#tài-liệu-tổng-hợp--mẫu-dùng-ngay)** | Người dùng | Copy nhanh mẫu `AGENTS.md`, `CONSTRAINTS.md`, `SKILL.md`, `SYSTEM_PROMPT.md` cho dự án mới. |
+| **[`docs/`](docs/index.html)** | Giao diện Web | Mở Interactive Skills Hub & Stack Generator thuần HTML/CSS/JS (GitHub Pages). |
+| [`SKILL.md`](SKILL.md) · [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) | **AI Agent** | Điểm vào để AI tự định tuyến (Progressive Disclosure) mà không tốn token đọc thừa. |
+| [`packs/`](packs/skill-conflict-auditor/SKILL.md) · [`scripts/`](scripts/verify.mjs) | **AI & CI** | Skill tự chế `skill-conflict-auditor` và bộ kiểm chứng tự động `node scripts/verify.mjs` chạy trên GitHub Actions. |
 
 ---
 
@@ -39,8 +86,8 @@ Repo đi kèm một **trang web tra cứu tương tác** trong [`docs/`](docs/in
 ### 1. Kỷ luật Code & Quy trình Kỹ sư Phần mềm
 | Skill | Một câu hiểu ngay | Quy mô |
 | :--- | :--- | :---: |
-| **[Superpowers](skills/superpowers.md)** | Ép AI giữ kỷ luật cứng (chưa duyệt design cấm code, chưa có test đỏ cấm viết code, sửa 3 lần lỗi thì dừng soi kiến trúc). | 15 skill |
-| **[Agent Skills](skills/agent-skills.md)** | Bộ tay nghề kỹ sư Senior toàn vòng đời: phỏng vấn chốt ý định, hợp đồng `CONSTRAINTS.md`, phản biện chéo model, WCAG, OWASP, rollout. | 26 skill |
+| **[Superpowers](skills/superpowers.md)** | Ép AI giữ kỷ luật cứng: chưa duyệt design cấm code, chưa có test đỏ cấm viết code, sửa 3 lần lỗi thì dừng soi kiến trúc. | 15 skill |
+| **[Agent Skills](skills/agent-skills.md)** | Bộ tay nghề kỹ sư Senior trọn vòng đời: phỏng vấn chốt ý định, hợp đồng `CONSTRAINTS.md`, phản biện chéo model, WCAG, OWASP, rollout. | 26 skill |
 | **[Ponytail](skills/ponytail.md)** | Triết lý *Lazy Senior Dev*: giải trọn bài toán bằng ít code mới nhất, review tập trung vào bug/scale thật, quét nợ `shortcut:`. | 6 skill |
 
 ### 2. Điều phối Nhiều AI Agent (Multi-Agent)
@@ -69,7 +116,7 @@ Repo đi kèm một **trang web tra cứu tương tác** trong [`docs/`](docs/in
 
 ---
 
-## 5 Playbooks thực chiến — Copy prompt dùng ngay (`playbooks/`)
+## 5 Playbooks thực chiến — Copy prompt dùng ngay
 
 | Tình huống công việc | Playbook từng bước |
 | :--- | :--- |
@@ -81,11 +128,42 @@ Repo đi kèm một **trang web tra cứu tương tác** trong [`docs/`](docs/in
 
 ---
 
-## Tài liệu tổng hợp & Cẩm nang thiết kế (`guides/` & `templates/`)
+## Tài liệu tổng hợp & Mẫu dùng ngay
 
-- **[Cheatsheet cài đặt nhanh toàn bộ stack](guides/installation-cheatsheet.md)** — Bảng lệnh copy-paste cài đặt tất cả 15 skill lên Antigravity, Claude Code, Cursor, Codex.
-- **[Cách kết hợp các bộ skill không xung đột](guides/combining-skills.md)** — Công thức ghép **Superpowers + Agent Skills**, và ma trận chọn nhanh giữa **Subagent vs `run-workflow` vs Swarm vs Paperclip vs Open-SDLC**.
-- **[Nghệ thuật thiết kế `SKILL.md` chuẩn](guides/designing-skills.md)** — Đúc kết từ 352 `SKILL.md` của 6 hãng lớn (Progressive Disclosure 3 tầng, viết trigger, độ tự do theo rủi ro).
-- **[So sánh kiến trúc 4 Coding Agent](guides/coding-agents-architecture.md)** — Đối chiếu Claude Code, OpenAI Codex, Google Antigravity và Cursor.
-- **[Prompt Engineering Patterns thực chiến](guides/prompt-engineering-patterns.md)** — XML/Markdown, chống hallucination, chống AI-slop, kiểm soát reasoning và tiêm System Reminder an toàn.
-- **Mẫu dùng ngay:** [`templates/SKILL.template.md`](templates/SKILL.template.md) · [`templates/SYSTEM_PROMPT.template.md`](templates/SYSTEM_PROMPT.template.md) · [`templates/AGENTS.template.md`](templates/AGENTS.template.md) · [`templates/CONSTRAINTS.template.md`](templates/CONSTRAINTS.template.md)
+- **Cài đặt & Ghép skill:** [Cheatsheet cài đặt nhanh 1 trang](guides/installation-cheatsheet.md) · [Cách kết hợp skill không xung đột & So sánh 5 mô hình Đa tác tử](guides/combining-skills.md)
+- **Tự làm Skill & Prompt:** [Nghệ thuật thiết kế `SKILL.md` (từ 352 file)](guides/designing-skills.md) · [So sánh kiến trúc 4 Coding Agent](guides/coding-agents-architecture.md) · [Prompt Engineering Patterns](guides/prompt-engineering-patterns.md)
+- **Ví dụ & Số liệu thật:** [Case Study: Xây web `docs/` bằng 6 skill](examples/web-build-walkthrough.md) · [Benchmark: Kiểm toán xung đột 61 + 150 `SKILL.md`](examples/skill-audit-benchmark.md)
+- **Templates copy thẳng:** [`AGENTS.template.md`](templates/AGENTS.template.md) · [`CONSTRAINTS.template.md`](templates/CONSTRAINTS.template.md) · [`SKILL.template.md`](templates/SKILL.template.md) · [`SYSTEM_PROMPT.template.md`](templates/SYSTEM_PROMPT.template.md)
+- **Đóng góp & Kiểm chứng:** Chạy `node scripts/verify.mjs` (0 dependency) · Xem [CONTRIBUTING.md](CONTRIBUTING.md)
+
+---
+
+## Hỏi đáp nhanh cho người mới (FAQ)
+
+<details>
+<summary><strong>1. Mình dùng Cursor / Claude Code / Codex / Antigravity có dùng được không?</strong></summary>
+
+Có. Định dạng `SKILL.md` (YAML frontmatter + Markdown) dùng chung cho hầu hết Coding Agent hiện nay (Antigravity, Claude Code, Cursor, Codex, Gemini CLI, Copilot...). Riêng `swarm`, `run-workflow` và `antigravity-builtin` là tính năng tích hợp sẵn của Antigravity.
+</details>
+
+<details>
+<summary><strong>2. Có nên cài hết cả 15 bộ skill ngay từ đầu không?</strong></summary>
+
+**Không.** Cài tràn lan (trên 40 skill cùng lúc) sẽ làm loãng khả năng tự kích hoạt và gây trùng tên (ví dụ `test-driven-development` có ở cả Superpowers lẫn Agent Skills). Hãy bắt đầu với 3–4 bộ trong Starter Pack, sau đó dùng công cụ `#generator` trên Web Hub để xuất file `AGENTS.md` phân vai rõ ràng.
+</details>
+
+<details>
+<summary><strong>3. Làm sao kiểm tra xem máy mình có đang bị xung đột skill không?</strong></summary>
+
+Chạy đúng 1 lệnh (không cần cài `npm install`):
+```bash
+node packs/skill-conflict-auditor/scripts/audit-skills.mjs
+```
+Script sẽ tự quét các thư mục skill trên máy và chỉ ra chính xác tên skill bị trùng, vai trò chồng chéo và các file `SKILL.md` quá dài (>500 dòng).
+</details>
+
+<details>
+<summary><strong>4. Mình muốn tự đóng góp thêm skill hoặc sửa tài liệu thì làm thế nào?</strong></summary>
+
+Đọc hướng dẫn ngắn tại [CONTRIBUTING.md](CONTRIBUTING.md), chỉnh sửa xong chạy `node scripts/verify.mjs` thấy tất cả mục `[PASS]` rồi mở Pull Request.
+</details>

@@ -11,52 +11,90 @@
 
 ---
 
-## Install Directly for Your AI Coding Agent
+## 30-Second Intro: What Is an AI Agent Skill?
 
-Works with Antigravity, Claude Code, Cursor, Codex, and Gemini CLI:
+A **Skill** is a focused instruction bundle (`SKILL.md`, often paired with deterministic scripts) loaded on demand only when a matching task occurs — giving coding agents (Antigravity, Claude Code, Cursor, Codex, Gemini CLI) repeatable senior engineering discipline.
 
+| Your Request | Plain AI Chat | AI With the Right Skill |
+| :--- | :--- | :--- |
+| *"Add PDF report export"* | Writes 300 lines immediately, skips tests and edge cases | Clarifies scope → writes Design Doc for approval → writes failing test before code (**Superpowers**) |
+| *"Explain this 300-file repo"* | Greps blindly, burns tens of thousands of tokens | Builds a free AST graph, surfaces God Nodes & call paths in tens of tokens (**Graphify**) |
+| *"Build a date picker"* | Installs a heavy library or hand-rolls 335 lines | Reuses the repo's `Input` + native browser date picker in 10 lines (**Ponytail**) |
+
+---
+
+## Start in 3 Minutes (Pick 1 Path)
+
+> [!TIP]
+> **Do not install all 15 packs at once.** Loading 40+ overlapping skills dilutes triggers and creates duplicate workflows. Pick one starting path below.
+
+### Path 1 — New User Starter Pack (3 high-impact packs)
 ```bash
-# Install the Meta-Router skill (routes tasks to the right playbook without trigger conflicts)
-npx skills add minhtung281008-code/skills-that-i-use
+npx skills add obra/superpowers          # 1. Design gates, TDD Iron Law, root-cause debugging
+npx skills add addyosmani/agent-skills   # 2. Senior craft (CONSTRAINTS.md, security, WCAG)
+npx skills add blader/humanizer          # 3. Strip 26 AI-writing tells from docs & READMEs
 ```
 
-Run the included zero-dependency conflict auditor locally to find duplicate skill names, overlapping workflow triggers, and oversized `SKILL.md` files (>500 lines):
+<details>
+<summary><strong>Expand for a ready-to-paste starter prompt (try it right now)</strong></summary>
 
+```text
+I want to build [describe feature in 1-2 sentences].
+1. Ask me one clarifying question at a time with your hypothesis until scope is clear (include Out of Scope).
+2. Inspect the codebase, propose 2-3 architectural options with tradeoffs, and write a Design Doc.
+3. Do not write production code until I approve the design.
+```
+→ More end-to-end workflows in **[5 Playbooks](playbooks/README.md)**.
+</details>
+
+### Path 2 — Let Your AI Run This Repo Directly
 ```bash
+# Install the Meta-Router skill (auto-routes tasks to the right playbook without trigger conflicts)
+npx skills add minhtung281008-code/skills-that-i-use
+
+# Audit your local machine for duplicate skill names, role overlaps & oversized SKILL.md files
 node packs/skill-conflict-auditor/scripts/audit-skills.mjs
 ```
 
----
-
-## Interactive Web Hub & Stack Generator (`docs/`)
-
-Open [`docs/index.html`](docs/index.html) locally or enable GitHub Pages (`Settings -> Pages -> main / docs`) for:
-- Instant search (`/` or `Ctrl+K`) and filter across all 15 skill guides with 1-click install commands.
-- **Interactive Skill Advisor** recommending conflict-free skill combos by task.
-- **Stack & Config Generator (`#generator`)** that detects live overlaps and exports custom `AGENTS.md`, `CONSTRAINTS.md`, and `install.ps1`/`install.sh` files.
-- **5 Interactive Playbooks** with browser-saved step checklists and a 5-way multi-agent comparison matrix.
+### Path 3 — Browse Visually in the Interactive Web Hub
+Open [`docs/index.html`](docs/index.html) locally or enable GitHub Pages (`Settings → Pages → main / docs`):
+- Instant search (`/` or `Ctrl+K`) across all 15 skill guides with 1-click install commands.
+- **Interactive Skill Advisor** recommending conflict-free combos by task.
+- **Stack & Config Generator (`#generator`):** Tick skills + language stack → live conflict detection → 1-click download of `AGENTS.md`, `CONSTRAINTS.md`, and `install.ps1`/`install.sh`.
 
 ---
 
-## Repository Structure
+## Repository Map (No Folder Hunting Required)
 
-| Path | What Is Inside |
-| :--- | :--- |
-| [`SKILL.md`](SKILL.md) · [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) | AI entrypoints: Progressive-Disclosure Meta-Router, operating contract, and machine-readable index. |
-| [`packs/skill-conflict-auditor/`](packs/skill-conflict-auditor/SKILL.md) | Custom installable skill + zero-dependency Node script (`audit-skills.mjs`) detecting skill collisions, role overlaps, and bloat. |
-| [`skills/`](README.md#toàn-bộ-15-skill-riêng-biệt-skills) | 15 standalone deep-dive pages (`superpowers`, `agent-skills`, `ponytail`, `swarm`, `run-workflow`, `paperclip`, `open-sdlc`, `graphify`, `ui-ux-pro-max`, `diagram-design`, `humanizer`, `cua`, `smart-ojt-fpt`, `ds-socratic-tutor`, `antigravity-builtin`). |
-| [`playbooks/`](playbooks/README.md) | 5 step-by-step copy-paste workflows: greenfield project, unfamiliar codebase, BA/SRS-to-UI, debugging & PR review, and publication-grade docs/diagrams. |
-| [`guides/`](guides/combining-skills.md) | 5 cross-cutting references: 1-page install cheatsheet, conflict-free combining, `SKILL.md` patterns from 352 real files, 4 coding agents compared, and production prompt engineering patterns. |
-| [`examples/`](examples/web-build-walkthrough.md) | Two real-world walkthroughs with measured data: building `docs/` with 6 skills (`web-build-walkthrough.md`) and live conflict audit benchmarks (`skill-audit-benchmark.md`). |
-| [`templates/`](templates/AGENTS.template.md) | Drop-in starters: `SKILL.template.md`, `SYSTEM_PROMPT.template.md`, `AGENTS.template.md`, `CONSTRAINTS.template.md`. |
-| [`scripts/verify.mjs`](scripts/verify.mjs) | Automated zero-dependency verification suite enforced by GitHub Actions CI. |
+| Path | Audience | Open This When You Want To... |
+| :--- | :---: | :--- |
+| **[`playbooks/`](playbooks/README.md)** | Humans | **Copy-paste end-to-end prompts** for 5 real workflows (new project, unfamiliar repo, BA+UI, debugging/review, docs/diagrams). |
+| **[`skills/`](README.md#toàn-bộ-15-skill-riêng-biệt-skills)** | Humans | Read **how each of the 15 skill ecosystems actually works** (1 file per ecosystem with diagrams, examples & install commands). |
+| **[`guides/`](guides/combining-skills.md)** | Humans | Get the [1-page install cheatsheet](guides/installation-cheatsheet.md), [conflict-free combining guide](guides/combining-skills.md), [`SKILL.md` patterns from 352 files](guides/designing-skills.md), [4 coding agents compared](guides/coding-agents-architecture.md), and [prompt patterns](guides/prompt-engineering-patterns.md). |
+| **[`examples/`](examples/web-build-walkthrough.md)** | Humans | Inspect **real evidence**: [building `docs/` with 6 skills](examples/web-build-walkthrough.md) and [live conflict audit benchmarks](examples/skill-audit-benchmark.md). |
+| **[`templates/`](templates/AGENTS.template.md)** | Humans | Copy drop-in starters: `AGENTS.template.md`, `CONSTRAINTS.template.md`, `SKILL.template.md`, `SYSTEM_PROMPT.template.md`. |
+| **[`docs/`](docs/index.html)** | Web UI | Launch the zero-dependency Interactive Skills Hub & Stack Generator. |
+| [`SKILL.md`](SKILL.md) · [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) | **AI Agents** | Progressive-disclosure router, repo contract, and machine-readable index. |
+| [`packs/`](packs/skill-conflict-auditor/SKILL.md) · [`scripts/`](scripts/verify.mjs) | **AI & CI** | Bundled `skill-conflict-auditor` skill and zero-dependency CI suite (`node scripts/verify.mjs`). |
 
 ---
 
-## Local Verification & Contributing
+## Quick FAQ
 
-```bash
-node scripts/verify.mjs
-```
+<details>
+<summary><strong>1. Does this work with Cursor, Claude Code, Codex, and Antigravity?</strong></summary>
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for quality gates and [LICENSE](LICENSE) (MIT).
+Yes. Standard `SKILL.md` files work across major coding agents (Antigravity, Claude Code, Cursor, Codex, Gemini CLI, Copilot). Only `swarm`, `run-workflow`, and `antigravity-builtin` are Antigravity built-ins.
+</details>
+
+<details>
+<summary><strong>2. How do I avoid skill trigger conflicts?</strong></summary>
+
+Run `node packs/skill-conflict-auditor/scripts/audit-skills.mjs` to detect exact name collisions and role overlaps, then generate a tailored `AGENTS.md` using the `#generator` tool in `docs/index.html` or copy [`templates/AGENTS.template.md`](templates/AGENTS.template.md).
+</details>
+
+<details>
+<summary><strong>3. How do I verify changes before opening a PR?</strong></summary>
+
+Run `node scripts/verify.mjs` (zero dependencies; runs all 15 automated checks mirrored in GitHub Actions CI). See [CONTRIBUTING.md](CONTRIBUTING.md) and [LICENSE](LICENSE) (MIT).
+</details>
