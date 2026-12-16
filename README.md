@@ -12,6 +12,9 @@
 
 ---
 
+> [!IMPORTANT]
+> **Nền móng của repo này:** Toàn bộ kiến thức thiết kế `SKILL.md`, kiến trúc Coding Agent và Prompt Engineering ở đây được đúc kết trực tiếp từ việc phân tích kho **[`asgeirtj/system_prompts_leaks`](skills/system-prompts-leaks.md)** (**17+ hãng AI lớn, 352 tệp `SKILL.md` thực chiến**, system prompt của Claude Code, Codex, Antigravity, Cursor, Gemini 4, GPT-5.6/6.3, Perplexity, Grok...). Xem bản phân tích chi tiết tại **[`skills/system-prompts-leaks.md`](skills/system-prompts-leaks.md)**.
+
 ## Hiểu trong 30 giây: Skill là gì và khác gì chat bình thường?
 
 Một **Skill** là một tệp hướng dẫn ngắn (`SKILL.md`, đôi khi kèm script kiểm tra thật) chỉ tự nạp vào ngữ cảnh khi bạn gặp đúng tình huống — giống như gắn thêm "tay nghề chuyên môn" cho AI.
@@ -61,7 +64,7 @@ node packs/skill-conflict-auditor/scripts/audit-skills.mjs
 
 ### Lối 3 — Bạn thích bấm giao diện web trực quan thay vì đọc Markdown
 Mở **[`docs/index.html`](docs/index.html)** ngay trên trình duyệt *(hoặc bật GitHub Pages: `Settings → Pages → main / docs` → mở tại `https://minhtung281008-code.github.io/skills-that-i-use/`)*:
-- **Tìm kiếm nhanh (`/` hoặc `Ctrl+K`)** & xem cơ chế của 15 skill kèm nút copy lệnh cài 1-click.
+- **Tìm kiếm nhanh (`/` hoặc `Ctrl+K`)** & xem cơ chế của 16 hệ skill/tri thức kèm nút copy lệnh cài 1-click.
 - **Wizard chọn combo skill** theo đúng bài toán bạn đang gặp.
 - **Trình tạo Stack & Config (`#generator`):** Tick chọn skill + ngôn ngữ dự án → tự cảnh báo xung đột → tải 1-click `AGENTS.md`, `CONSTRAINTS.md` và script cài `install.ps1`/`install.sh`.
 
@@ -82,7 +85,7 @@ Mở **[`docs/index.html`](docs/index.html)** ngay trên trình duyệt *(hoặc
 
 ---
 
-## Toàn bộ 15 Skill riêng biệt (`skills/`)
+## Toàn bộ 16 trang riêng biệt (`skills/`)
 
 ### 1. Kỷ luật Code & Quy trình Kỹ sư Phần mềm
 | Skill | Một câu hiểu ngay | Quy mô |
@@ -114,6 +117,7 @@ Mở **[`docs/index.html`](docs/index.html)** ngay trên trình duyệt *(hoặc
 | **[Smart OJT FPT Pack](skills/smart-ojt-fpt.md)** | Bộ 87 skill thực chiến chia 5 cụm: phân tích nghiệp vụ BA/SRS/ERD chuẩn Karl Wiegers & FPT SWP391, Frontend Taste chống slop, `grill-me` và Harness Engineering. | 87 skill |
 | **[DS Socratic Tutor](skills/ds-socratic-tutor.md)** | Gia sư Socratic tự học Python & SQL: hướng dẫn theo thang gợi ý 3 tầng, cấm tuyệt đối lộ lời giải hoàn chỉnh ở lượt đầu. | 1 skill |
 | **[Antigravity Built-in & Comms](skills/antigravity-builtin.md)** | Các skill lõi vận hành Antigravity (`agy-customizations`, `automation`, `generative_ui`, `mcp-app-development`, `plugin`, `conversations`) cùng `agentmail` & `slack`. | 10 skill |
+| **[System Prompts Leaks *(Nền móng)*](skills/system-prompts-leaks.md)** | Kho tham chiếu gốc gồm **17+ hãng AI & 352 tệp `SKILL.md`** (Anthropic, OpenAI, Google, Cursor, Meta, Perplexity, GLM, xAI) — nguồn nền móng đúc kết toàn bộ cẩm nang Skill, Agent và Prompt của repo này. | 352 `SKILL.md` |
 
 ---
 

@@ -10,7 +10,8 @@
 - [README.md](README.md): Vietnamese overview and quick index.
 - [README.en.md](README.en.md): English overview and quick index.
 
-## 15 Standalone Skill Guides (`skills/`)
+## 16 Standalone Skill & Foundation Guides (`skills/`)
+- [skills/system-prompts-leaks.md](skills/system-prompts-leaks.md): Foundation corpus analysis of asgeirtj/system_prompts_leaks (17+ AI labs, 352 SKILL.md breakdown, landmark files for skills, coding agents, tools, security, and prompt patterns).
 - [skills/superpowers.md](skills/superpowers.md): Behavioral-compliance OS (15 skills: brainstorming hard-gate, writing-plans, worktrees, SDD 5-round fix loop, TDD Iron Law, 4-phase systematic debugging).
 - [skills/agent-skills.md](skills/agent-skills.md): Addy Osmani's 26 senior engineering skills across DEFINE-PLAN-BUILD-VERIFY-REVIEW-SHIP (interview-me, CONSTRAINTS.md, doubt-driven cross-model review, WCAG, OWASP, rollout).
 - [skills/ponytail.md](skills/ponytail.md): Lazy Senior Dev (6 skills: 6-rung decision ladder, 6-axis review, whole-repo audit, shortcut: debt ledger).

@@ -31,6 +31,7 @@
 | **[Smart OJT FPT Pack](../skills/smart-ojt-fpt.md)** | Bộ skill dự án nội bộ — copy thư mục `.agent/skills/*` vào `.agents/skills/` của workspace hoặc `~/.gemini/config/skills/` | Tự kích hoạt theo ngữ cảnh BA/SRS/ERD, Frontend Taste, `/grill-me`, `harness-engineering` |
 | **[DS Socratic Tutor](../skills/ds-socratic-tutor.md)** | Skill cá nhân — copy `ds-socratic-tutor/SKILL.md` vào `~/.gemini/config/skills/ds-socratic-tutor/` | Gửi bài Python/SQL hoặc lỗi `WA`/`RE`/`TLE` để học theo 3 tầng gợi ý |
 | **[Antigravity Built-in](../skills/antigravity-builtin.md)** | **Tích hợp sẵn** trong Antigravity (`agy-customizations`, `automation`, `generative_ui`, `mcp-app-development`, `plugin`, `conversations`) | `/automation`, `/plugin`, hoặc yêu cầu tạo HTML widget / MCP App |
+| **[System Prompts Leaks *(Nền móng)*](../skills/system-prompts-leaks.md)** | `git clone https://github.com/asgeirtj/system_prompts_leaks.git` | Kho tham chiếu 17+ hãng & 352 `SKILL.md` để tra cứu và rút pattern |
 
 ---
 [← Quay về trang chủ](../README.md) · [Cách kết hợp các bộ skill không xung đột →](combining-skills.md)

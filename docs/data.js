@@ -7,11 +7,11 @@ window.SKILLS_HUB_DATA = {
   repoBase: "https://github.com/minhtung281008-code/skills-that-i-use/blob/main",
 
   categories: [
-    { id: "all", label: "Tất cả (15)" },
+    { id: "all", label: "Tất cả (16)" },
     { id: "discipline", label: "Kỷ luật & Code (3)" },
     { id: "multiagent", label: "Đa tác tử (4)" },
     { id: "craft", label: "Đồ thị · UI · Sơ đồ · Văn (4)" },
-    { id: "infra", label: "Hạ tầng · BA · Built-in (4)" }
+    { id: "infra", label: "Hạ tầng · BA · Nền móng (5)" }
   ],
 
   skills: [
@@ -342,6 +342,28 @@ window.SKILLS_HUB_DATA = {
       docPath: "skills/antigravity-builtin.md",
       sourceUrl: "",
       tags: ["antigravity", "automation", "cron", "generative-ui", "mcp", "plugin", "slack", "email"]
+    },
+    {
+      id: "system-prompts-leaks",
+      name: "System Prompts Leaks (Nền móng)",
+      category: "infra",
+      categoryLabel: "Hạ tầng · BA · Nền móng",
+      count: "352 SKILL.md · 17+ hãng",
+      tagline: "Kho tham chiếu gốc chứa system prompt, định nghĩa tool, subagent và 352 tệp SKILL.md thực chiến từ 17+ hãng AI lớn, là nền móng tạo nên toàn bộ cẩm nang của repo này.",
+      pain: "Tự mò cách viết SKILL.md, thiết kế tool schema hay chống hallucination theo cảm tính dễ mắc lỗi production đã được các phòng lab lớn giải quyết từ trước.",
+      mechanics: [
+        "352 SKILL.md thuộc 6 hãng: Anthropic (127), OpenAI (104), Meta (45), Google (40), GLM (35), Perplexity (1) -> nền tảng cho guides/designing-skills.md.",
+        "Kiến trúc 4 Coding Agent (Claude Code, Codex, Antigravity, Cursor): ToolSearch nạp trễ, advisor(), V8 functions.exec, auto-review đọc thật, Swarm & BROWSER_HOST_FACTS.",
+        "System prompt flagship (Claude 5.x, GPT-5.6/6.3, Gemini 4, Perplexity, Grok): XML/Markdown, 5 lớp bảo vệ System Reminder, thang độ dài 1-10, tách Persona khỏi Artifact.",
+        "Không cài như 1 tool chạy trực tiếp mà clone về làm kho đối chiếu khi xây skill, agent hoặc prompt riêng."
+      ],
+      whenUse: "Khi cần tự viết SKILL.md chuẩn, thiết kế system prompt production, thiết kế tool/MCP tiết kiệm token hoặc nghiên cứu bảo mật agent.",
+      whenAvoid: "Không copy nguyên cả repo vào thư mục skills đang chạy của agent (sẽ gây tràn và trùng lặp hàng trăm trigger).",
+      install: "git clone https://github.com/asgeirtj/system_prompts_leaks.git",
+      triggerPrompt: "Đối chiếu các thư mục Anthropic/, OpenAI/Codex/, Google/antigravity/ và Perplexity/ trong system_prompts_leaks để rút ra bộ quy tắc tốt nhất cho [chủ đề cần thiết kế].",
+      docPath: "skills/system-prompts-leaks.md",
+      sourceUrl: "https://github.com/asgeirtj/system_prompts_leaks",
+      tags: ["foundation", "system-prompts", "leaks", "anthropic", "openai", "google", "cursor", "perplexity", "xai", "patterns"]
     }
   ],
 

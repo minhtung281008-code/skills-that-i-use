@@ -8,7 +8,7 @@
 
 # Skills That I Use
 
-> A practical handbook, interactive web hub, and installable AI Meta-Router covering **15 AI Agent Skill ecosystems**, **5 copy-paste engineering playbooks**, and a **zero-dependency Skill Conflict Auditor**.
+> A practical handbook, interactive web hub, and installable AI Meta-Router covering **15 AI Agent Skill ecosystems + the `system_prompts_leaks` research foundation (352 real `SKILL.md` files across 17+ AI labs)**, **5 copy-paste engineering playbooks**, and a **zero-dependency Skill Conflict Auditor**.
 
 ---
 
@@ -70,7 +70,7 @@ Open [`docs/index.html`](docs/index.html) locally or enable GitHub Pages (`Setti
 | Path | Audience | Open This When You Want To... |
 | :--- | :---: | :--- |
 | **[`playbooks/`](playbooks/README.md)** | Humans | **Copy-paste end-to-end prompts** for 5 real workflows (new project, unfamiliar repo, BA+UI, debugging/review, docs/diagrams). |
-| **[`skills/`](README.md#toàn-bộ-15-skill-riêng-biệt-skills)** | Humans | Read **how each of the 15 skill ecosystems actually works** (1 file per ecosystem with diagrams, examples & install commands). |
+| **[`skills/`](README.md#toàn-bộ-16-trang-riêng-biệt-skills)** | Humans | Read **how each of the 15 skill ecosystems + [`system-prompts-leaks.md`](skills/system-prompts-leaks.md) (foundation corpus of 352 `SKILL.md` files & 17+ labs)** actually work. |
 | **[`guides/`](guides/combining-skills.md)** | Humans | Get the [1-page install cheatsheet](guides/installation-cheatsheet.md), [conflict-free combining guide](guides/combining-skills.md), [`SKILL.md` patterns from 352 files](guides/designing-skills.md), [4 coding agents compared](guides/coding-agents-architecture.md), and [prompt patterns](guides/prompt-engineering-patterns.md). |
 | **[`examples/`](examples/web-build-walkthrough.md)** | Humans | Inspect **real evidence**: [building `docs/` with 6 skills](examples/web-build-walkthrough.md) and [live conflict audit benchmarks](examples/skill-audit-benchmark.md). |
 | **[`templates/`](templates/AGENTS.template.md)** | Humans | Copy drop-in starters: `AGENTS.template.md`, `CONSTRAINTS.template.md`, `SKILL.template.md`, `SYSTEM_PROMPT.template.md`. |

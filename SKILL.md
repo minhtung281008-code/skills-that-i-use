@@ -26,7 +26,8 @@ Classify the user's request into **one** lane below and load **only** the listed
 | Choosing or combining multi-agent architectures | `guides/combining-skills.md` | `skills/swarm.md`, `skills/run-workflow.md`, `skills/paperclip.md`, `skills/open-sdlc.md` |
 | Setting up a new repo with anti-conflict guardrails | `templates/AGENTS.template.md` + `templates/CONSTRAINTS.template.md` | `guides/installation-cheatsheet.md` |
 | Auditing installed skills for name collisions or bloat | `packs/skill-conflict-auditor/SKILL.md` | `examples/skill-audit-benchmark.md` |
-| Authoring a new `SKILL.md` or system prompt | `guides/designing-skills.md` or `guides/prompt-engineering-patterns.md` | `templates/SKILL.template.md`, `templates/SYSTEM_PROMPT.template.md` |
+| Authoring a new `SKILL.md` or system prompt | `guides/designing-skills.md` or `guides/prompt-engineering-patterns.md` | `skills/system-prompts-leaks.md`, `templates/SKILL.template.md`, `templates/SYSTEM_PROMPT.template.md` |
+| Studying real production system prompts & lab patterns | `skills/system-prompts-leaks.md` | `guides/coding-agents-architecture.md`, `guides/prompt-engineering-patterns.md` |
 | Installing one of the 15 skills / CLIs | `guides/installation-cheatsheet.md` | Specific `skills/<name>.md` |
 
 ## Step 2 — Check Installed Skills vs. Graceful Fallback
