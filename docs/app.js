@@ -21,7 +21,8 @@
     genSkills: new Set(DATA.generatorPresets[0].skills),
     genStack: DATA.techStacks[0].id,
     genShell: "ps1",
-    genTab: "agents"
+    genTab: "agents",
+    anatomyId: DATA.buildAnatomy[0].id
   };
 
   const els = {
@@ -45,6 +46,8 @@
     genCodePreview: document.getElementById("gen-code-preview"),
     genCopyBtn: document.getElementById("gen-copy-btn"),
     genDownloadBtn: document.getElementById("gen-download-btn"),
+    anatomyTabs: document.getElementById("anatomy-tabs"),
+    anatomyPanel: document.getElementById("anatomy-panel"),
     dialog: document.getElementById("skill-dialog"),
     dialogCategory: document.getElementById("dialog-category"),
     dialogTitle: document.getElementById("dialog-title"),
@@ -575,6 +578,49 @@
     els.genDownloadBtn.textContent = `Tải ${out.filename}`;
   }
 
+  /* === Render: 3-Layer Build Anatomy === */
+  function renderAnatomy() {
+    if (!els.anatomyTabs || !els.anatomyPanel || !DATA.buildAnatomy) return;
+
+    els.anatomyTabs.innerHTML = DATA.buildAnatomy
+      .map((st) => {
+        const selected = st.id === state.anatomyId;
+        return `
+          <button type="button" class="playbook-tab" role="tab" aria-selected="${selected}" data-anatomy-id="${st.id}">
+            <span class="pb-num">${escapeHtml(st.step)}</span>
+            <span>${escapeHtml(st.title)}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    const active = DATA.buildAnatomy.find((st) => st.id === state.anatomyId) || DATA.buildAnatomy[0];
+    els.anatomyPanel.innerHTML = `
+      <div class="playbook-meta">
+        <div>
+          <h3>${escapeHtml(active.step)}: ${escapeHtml(active.title)}</h3>
+          <p>Ba lớp phối hợp thực tế trong chặng này:</p>
+        </div>
+      </div>
+      <div class="anatomy-grid">
+        <div class="anatomy-card">
+          <span class="anatomy-tag">1. Prompt (Bạn chỉ đạo)</span>
+          <p>${escapeHtml(active.prompt)}</p>
+        </div>
+        <div class="anatomy-card">
+          <span class="anatomy-tag">2. Skill (Luật kích hoạt)</span>
+          <p>${escapeHtml(active.skill)}</p>
+        </div>
+        <div class="anatomy-card">
+          <span class="anatomy-tag">3. Agent (Thực thi)</span>
+          <p>${escapeHtml(active.agent)}</p>
+        </div>
+      </div>
+      <div class="anatomy-output"><strong>Kết quả / Bằng chứng thật:</strong> ${escapeHtml(active.output)}</div>
+      <pre class="code-block"><code>${escapeHtml(active.command)}</code><button type="button" class="copy-btn" data-copy="${escapeHtml(active.command)}">Copy</button></pre>
+    `;
+  }
+
   /* === Render: Multi-Agent Comparison Table === */
   function renderMatrix() {
     els.matrixBody.innerHTML = DATA.multiAgentMatrix
@@ -677,6 +723,13 @@
         renderGenerator();
         return;
       }
+
+      const anatomyBtn = e.target.closest("[data-anatomy-id]");
+      if (anatomyBtn) {
+        state.anatomyId = anatomyBtn.getAttribute("data-anatomy-id");
+        renderAnatomy();
+        return;
+      }
     });
 
     if (els.genStack) {
@@ -750,6 +803,7 @@
   renderSkills();
   renderPlaybooks();
   renderGenerator();
+  renderAnatomy();
   renderMatrix();
   bindEvents();
 })();

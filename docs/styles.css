@@ -895,6 +895,50 @@ kbd {
   font-size: 0.8rem;
 }
 
+/* === Anatomy 3-Layer Cards (Prompt / Skill / Agent) === */
+.anatomy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.anatomy-card {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.anatomy-tag {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--p-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.anatomy-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--color-text);
+}
+
+.anatomy-output {
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-text);
+  font-size: 0.89rem;
+}
+
 /* === Multi-Agent Comparison Table === */
 .table-wrap {
   overflow-x: auto;
@@ -1093,7 +1137,8 @@ kbd {
   .skills-grid,
   .split-boxes,
   .gen-field-row,
-  .skill-check-grid {
+  .skill-check-grid,
+  .anatomy-grid {
     grid-template-columns: 1fr;
   }
 

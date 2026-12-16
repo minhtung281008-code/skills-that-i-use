@@ -712,5 +712,68 @@ window.SKILLS_HUB_DATA = {
       checkFull: "node scripts/verify.mjs",
       coverageCmd: "node scripts/verify.mjs"
     }
+  ],
+
+  buildAnatomy: [
+    {
+      id: "stage-0",
+      step: "Chặng 0",
+      title: "Chốt phạm vi trước khi viết code",
+      prompt: "Hãy làm thử một ứng dụng thực tế các skill và prompt trong việc tạo ra một trang web đi.",
+      skill: "interview-me + brainstorming (cấm đoán bừa và cấm viết code trước khi chốt phạm vi & stack).",
+      agent: "Agent dừng lại, hỏi đúng 2 câu trắc nghiệm gọn để chốt: Interactive Skills Hub tại docs/ bằng Pure HTML/CSS/JS.",
+      output: "Phạm vi rõ ngay từ phút đầu, tránh lãng phí thời gian dựng bản nháp sai nhu cầu.",
+      command: "# Nguyên tắc: hỏi chốt phạm vi + Out of Scope trước khi tạo tệp đầu tiên"
+    },
+    {
+      id: "stage-1",
+      step: "Chặng 1",
+      title: "Sinh Design System & Token 3 tầng bằng BM25",
+      prompt: "Dựng giao diện tra cứu rõ ràng, có tìm kiếm nhanh, Wizard chọn combo và hỗ trợ Sáng/Tối.",
+      skill: "ui-ux-pro-max (chạy động cơ BM25 cục bộ lấy bảng màu/font chuẩn và kiến trúc Token 3 tầng).",
+      agent: "Agent chạy lệnh search.py thật trên máy, chốt Minimalism & Swiss Style (Slate + Cobalt + IBM Plex Sans + JetBrains Mono) rồi xuất docs/tokens.css.",
+      output: "docs/tokens.css đủ 3 tầng Primitive -> Semantic (Light/Dark) -> Component; docs/styles.css đạt 0 mã màu hex cứng.",
+      command: "python ui-ux-pro-max-skill/src/ui-ux-pro-max/scripts/search.py \"developer tools documentation knowledge base skills hub\" --design-system --density 5 --tokens css"
+    },
+    {
+      id: "stage-2",
+      step: "Chặng 2",
+      title: "Khóa thẩm mỹ chống mùi AI & nhúng WCAG 2.2 AA",
+      prompt: "Giao diện sắc nét, không đại trà, điều hướng được bằng bàn phím và hiển thị tốt trên mobile.",
+      skill: "design-taste-frontend + accessibility-engineering (chống tím mặc định, cấm emoji icon, đủ chuẩn WCAG 2.2 AA).",
+      agent: "Agent lập Design Read (Variance 7 / Motion 4 / Density 5) và cài sẵn 8 mốc A11y: skip-link, landmarks, dialog gốc, focus-visible, aria-live, reduced-motion.",
+      output: "100% inline SVG icon, hero gọn <=4 phần tử, phím tắt / và Ctrl+K, tương phản đạt chuẩn >= 4.5:1.",
+      command: "# Kiểm chứng tự động 8 mốc WCAG + 0 mã hex cứng trong scripts/verify.mjs"
+    },
+    {
+      id: "stage-3",
+      step: "Chặng 3",
+      title: "Code tối giản 0 dependency theo thang 6 bậc",
+      prompt: "Mở chạy ngay trên trình duyệt và deploy thẳng GitHub Pages không cần npm install hay build.",
+      skill: "ponytail (Thang quyết định 6 bậc: tận dụng tính năng gốc của trình duyệt trước khi kéo thư viện ngoài).",
+      agent: "Agent dùng thẻ <dialog> chuẩn HTML5, localStorage có try/catch, navigator.clipboard có fallback và event delegation tập trung trong docs/app.js.",
+      output: "Trọn bộ Web Hub gọn trong 5 file thuần (index.html, tokens.css, styles.css, data.js, app.js), 0 thư viện JS ngoài.",
+      command: "node --check docs/data.js && node --check docs/app.js"
+    },
+    {
+      id: "stage-4",
+      step: "Chặng 4",
+      title: "Kiểm chứng bằng chứng thật & bắt sống lỗi",
+      prompt: "Xác minh thực tế toàn bộ cú pháp, token, link và quy tắc copy trước khi đẩy lên GitHub.",
+      skill: "verification-before-completion (bắt buộc chạy lệnh mới nhất) + humanizer (luật cứng 0 dấu gạch ngang dài).",
+      agent: "Lần chạy 1 FAIL (exit 1): script bắt sống 2 dấu gạch ngang dài còn sót trong docs/data.js. Agent sửa đúng 2 dòng, chạy lại -> PASS (exit 0).",
+      output: "hardcodedHexInStyles: 0, emDashesHtml: 0, emDashesData: 0, 100% docPath khớp ổ đĩa, 8/8 WCAG đạt.",
+      command: "node scripts/verify.mjs"
+    },
+    {
+      id: "stage-5",
+      step: "Chặng 5",
+      title: "Mở rộng thành công cụ sống & khóa bằng CI",
+      prompt: "Nâng cấp repo sâu và xa hơn: thêm trình tạo cấu hình, công cụ kiểm toán skill và CI tự động.",
+      skill: "constraint-driven-development + ci-cd-and-automation.",
+      agent: "Agent tích hợp Stack Generator (#generator), tạo skill audit-skills.mjs, sinh llms-full.txt và gắn 18 bài kiểm tra lên .github/workflows/ci.yml.",
+      output: "Mọi push/PR về sau tự kiểm tra 18/18 hạng mục, đảm bảo repo luôn sạch và đồng bộ lâu dài.",
+      command: "node scripts/build-llms-full.mjs && node scripts/verify.mjs"
+    }
   ]
 };

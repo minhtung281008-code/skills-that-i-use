@@ -70,6 +70,29 @@ Mở **[`docs/index.html`](docs/index.html)** ngay trên trình duyệt *(hoặc
 
 ---
 
+## Ví dụ mẫu tự học: Trang web `docs/` được tạo ra từ `Prompt + Skill + Agent` như thế nào?
+
+Để hình dung rõ **Prompt**, **Skill** và **Agent** phối hợp trong thực tế ra sao, bạn có thể soi trực tiếp quá trình dựng chính trang web [`docs/index.html`](docs/index.html) của repo này:
+
+```mermaid
+flowchart LR
+    P["Prompt (Bạn)\nNêu mục tiêu &\nduyệt 2 câu hỏi"] --> S["Skill (Luật & Tool)\nBM25 · Design Read\nPonytail · WCAG · Humanizer"]
+    S --> A["Agent (Thực thi)\nChạy search.py · Code 5 file thuần\nChạy script bắt 2 dấu em-dash"]
+    A --> O["Output thật\ndocs/ + Stack Generator\n18/18 CI PASS"]
+```
+
+| Chặng | Prompt (Bạn chỉ đạo) | Skill kích hoạt | Agent thực thi & Kết quả thật |
+| :---: | :--- | :--- | :--- |
+| **0** | *"Dựng 1 trang web thực chiến từ các skill"* | `interview-me` + `brainstorming` | Dừng hỏi 2 câu chốt phạm vi (*Skills Hub* + *Pure HTML/CSS/JS*), không code mò |
+| **1** | Cần giao diện rõ, có Light/Dark mode | `ui-ux-pro-max` (BM25) | Chạy thật `search.py --design-system --tokens css` → sinh [`docs/tokens.css`](docs/tokens.css) 3 tầng |
+| **2–3** | Giữ gọn nhẹ, dùng được bằng bàn phím | `design-taste` + `a11y` + `ponytail` | 0 mã hex cứng, 0 emoji icon, `<dialog>` gốc trình duyệt, 0 thư viện JS ngoài |
+| **4** | Kiểm chứng trước khi đẩy lên GitHub | `humanizer` + `verification` | Script Node bắt sống **2 dấu `—` sót trong `data.js`** (`FAIL`) → sửa 2 dòng → `PASS (exit 0)` |
+| **5** | Khóa chất lượng bền vững cho về sau | `constraints` + `ci-cd` | Thêm `#generator`, đóng gói [`scripts/verify.mjs`](scripts/verify.mjs) (18/18 checks) lên GitHub Actions |
+
+👉 **[Đọc bản giải phẫu đầy đủ từng bước (`examples/web-build-walkthrough.md`)](examples/web-build-walkthrough.md)** để xem chi tiết từng lệnh thật và công thức 5 bước áp dụng lại cho dự án của bạn.
+
+---
+
 ## Bản đồ repo: Không cần tự đi mò file
 
 | Thư mục / Tệp | Dành cho ai? | Vào đây khi bạn muốn... |

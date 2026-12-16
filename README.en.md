@@ -65,6 +65,22 @@ Open [`docs/index.html`](docs/index.html) locally or enable GitHub Pages (`Setti
 
 ---
 
+## Learn by Example: How `docs/` Was Built With `Prompt + Skill + Agent`
+
+See how all three layers work together on a real deliverable — the interactive web hub [`docs/index.html`](docs/index.html) inside this repo:
+
+| Stage | Prompt (Human) | Skill Activated | Agent Execution & Verified Output |
+| :---: | :--- | :--- | :--- |
+| **0** | *"Build a real web app using these skills"* | `interview-me` + `brainstorming` | Paused to clarify scope & stack (2 quick questions) before writing code |
+| **1** | Need clean Light/Dark UI & search | `ui-ux-pro-max` (BM25) | Ran `search.py --design-system --tokens css` → 3-layer [`docs/tokens.css`](docs/tokens.css) |
+| **2–3** | Keep it lightweight & keyboard-friendly | `design-taste` + `a11y` + `ponytail` | 0 hardcoded hex, inline SVGs only, native `<dialog>`, 0 external JS dependencies |
+| **4** | Verify everything before pushing | `humanizer` + `verification` | Automated Node check caught **2 stray em-dashes in `data.js`** (`FAIL`) → fixed → `PASS (exit 0)` |
+| **5** | Lock quality for future changes | `constraints` + `ci-cd` | Added `#generator`, [`scripts/verify.mjs`](scripts/verify.mjs) (18/18 checks) & GitHub Actions CI |
+
+👉 **[Read the full 3-layer walkthrough (`examples/web-build-walkthrough.md`)](examples/web-build-walkthrough.md)** to replicate the exact 5-step recipe on your own web project.
+
+---
+
 ## Repository Map (No Folder Hunting Required)
 
 | Path | Audience | Open This When You Want To... |
