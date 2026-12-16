@@ -3,6 +3,8 @@
 [![Verify Repository](https://github.com/minhtung281008-code/skills-that-i-use/actions/workflows/ci.yml/badge.svg)](https://github.com/minhtung281008-code/skills-that-i-use/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB.svg)](LICENSE)
 
+**Ngôn ngữ:** **Tiếng Việt** | [English](README.en.md)
+
 # Skills That I Use
 
 > Bộ sưu tập các **AI Agent Skills** mình đang sử dụng — **mỗi skill được tách thành một trang riêng biệt**, trình bày đồng nhất *(Nó giải quyết gì · Sơ đồ & cơ chế bên trong · Ví dụ thực tế · Lệnh cài đặt nhanh)* để **mở lên là hiểu ngay và cài được luôn**.
@@ -17,6 +19,7 @@ npx skills add minhtung281008-code/skills-that-i-use
 ```
 
 - **[`SKILL.md`](SKILL.md):** Bộ định tuyến Progressive Disclosure — AI tự phân loại yêu cầu, chỉ nạp đúng 1 Playbook + 1–2 hướng dẫn cần thiết, ưu tiên gọi skill gốc nếu đã cài hoặc tự áp dụng luật cốt lõi + gợi ý lệnh cài.
+- **[`packs/skill-conflict-auditor/`](packs/skill-conflict-auditor/SKILL.md):** Skill công cụ tự chế kèm script 0-dependency (`node packs/skill-conflict-auditor/scripts/audit-skills.mjs`) quét trùng tên skill, chồng chéo vai trò và file `SKILL.md` vượt 500 dòng trên máy bạn.
 - **[`AGENTS.md`](AGENTS.md)** & **[`llms.txt`](llms.txt):** Bản đồ điều hướng gọn cho AI đọc trong 1 lượt mà không tốn token quét cả repo.
 
 ### Interactive Web Hub (`docs/` — sẵn sàng bật GitHub Pages)
@@ -27,7 +30,7 @@ Repo đi kèm một **trang web tra cứu tương tác** trong [`docs/`](docs/in
 - **Trình tạo Stack & File cấu hình tự động (`#generator`):** Tick chọn skill & ngôn ngữ dự án → tự phát hiện xung đột → copy hoặc tải 1-click `AGENTS.md`, `CONSTRAINTS.md` và script cài `install.ps1`/`install.sh`.
 - **Kiểm chứng tự động bằng CI:** Chạy `node scripts/verify.mjs` (0 dependency) trên mọi commit/PR — xem thêm [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Bật live trên GitHub Pages (2 bước):** Vào `Settings → Pages → Source: Deploy from a branch → Branch: main / Folder: /docs → Save` để mở trực tiếp tại `https://minhtung281008-code.github.io/skills-that-i-use/`.
-- **Xem hậu trường từng bước tạo trang web này:** **[Example Case Study: Xây `docs/` bằng 6 skill thực tế](examples/web-build-walkthrough.md)** *(ghi lại lệnh BM25 thật, bảng so sánh Trước/Sau và lỗi thật bị bắt ở vòng kiểm chứng)*.
+- **Xem hậu trường & số liệu đo thật (`examples/`):** **[Case Study: Xây `docs/` bằng 6 skill thực tế](examples/web-build-walkthrough.md)** · **[Benchmark: Kiểm toán xung đột 61 + 150 SKILL.md thật](examples/skill-audit-benchmark.md)**.
 
 ---
 

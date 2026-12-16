@@ -4,7 +4,9 @@ This repository is both a **human-readable AI Agent Skills handbook** and an **A
 
 ## Quick Repository Map (Progressive Disclosure)
 - `SKILL.md` — Installable Meta-Router entrypoint (read first when using this repo to guide external work).
+- `packs/skill-conflict-auditor/` — Custom installable skill + `scripts/audit-skills.mjs` (zero-dependency skill conflict auditor).
 - `llms.txt` — Machine-readable index of every guide, skill page, playbook, and template.
+- `README.md` / `README.en.md` — Bilingual Vietnamese & English entrypoints.
 - `skills/*.md` — 15 standalone deep-dive guides (1 ecosystem per file: mechanism, install, example).
 - `playbooks/*.md` — 5 end-to-end copy-paste workflows (`01`–`05` + `README.md`).
 - `guides/*.md` — 5 cross-cutting guides (install cheatsheet, conflict-free combos, designing skills, coding agents, prompt patterns).

@@ -4,8 +4,10 @@
 
 ## Entrypoints for AI Agents
 - [SKILL.md](SKILL.md): Installable Meta-Router skill with progressive disclosure routing, fallback rules, and conflict-resolution laws.
+- [packs/skill-conflict-auditor/SKILL.md](packs/skill-conflict-auditor/SKILL.md): Custom skill + zero-dependency script (`packs/skill-conflict-auditor/scripts/audit-skills.mjs`) detecting duplicate skill names, role overlaps, and oversized SKILL.md files.
 - [AGENTS.md](AGENTS.md): Repository map and verification rules for agents operating on this repo.
-- [README.md](README.md): Human-readable overview and quick index.
+- [README.md](README.md): Vietnamese overview and quick index.
+- [README.en.md](README.en.md): English overview and quick index.
 
 ## 15 Standalone Skill Guides (`skills/`)
 - [skills/superpowers.md](skills/superpowers.md): Behavioral-compliance OS (15 skills: brainstorming hard-gate, writing-plans, worktrees, SDD 5-round fix loop, TDD Iron Law, 4-phase systematic debugging).
@@ -39,6 +41,7 @@
 - [guides/coding-agents-architecture.md](guides/coding-agents-architecture.md): Architecture comparison of Claude Code, Codex, Antigravity, and Cursor.
 - [guides/prompt-engineering-patterns.md](guides/prompt-engineering-patterns.md): Production prompt engineering patterns (XML/Markdown, anti-hallucination, anti-slop, system reminders).
 - [examples/web-build-walkthrough.md](examples/web-build-walkthrough.md): Real end-to-end case study of building docs/ with 6 skills including real verification failure and fix.
+- [examples/skill-audit-benchmark.md](examples/skill-audit-benchmark.md): Measured conflict audit on 61 installed skills and 150 workspace skills plus A/B skill comparisons.
 
 ## Reusable Templates (`templates/`)
 - [templates/SKILL.template.md](templates/SKILL.template.md): Progressive-disclosure SKILL.md starter.

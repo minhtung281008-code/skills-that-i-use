@@ -73,14 +73,53 @@ record(
   brokenLinks.length === 0 ? `${docFiles.length} files clean` : brokenLinks.join("; ")
 );
 
-// 4. Validate JS syntax in docs/
-for (const jsRel of ["docs/data.js", "docs/app.js"]) {
+// 4. Validate JS syntax in docs/ and packs/
+for (const jsRel of [
+  "docs/data.js",
+  "docs/app.js",
+  "packs/skill-conflict-auditor/scripts/audit-skills.mjs",
+]) {
   try {
     execFileSync(process.execPath, ["--check", path.join(ROOT, jsRel)], { stdio: "pipe" });
     record(`JS syntax (${jsRel})`, true, "OK");
   } catch (err) {
     record(`JS syntax (${jsRel})`, false, err.stderr?.toString().trim() || err.message);
   }
+}
+
+// 4b. Validate bundled custom skill pack & smoke-test audit-skills.mjs
+const auditorSkill = readUtf8("packs/skill-conflict-auditor/SKILL.md");
+const auditorFmOk =
+  /^---\r?\nname:\s*skill-conflict-auditor\r?\n/.test(auditorSkill) &&
+  /description:\s*/.test(auditorSkill.slice(0, 600));
+record(
+  "packs/skill-conflict-auditor/SKILL.md frontmatter",
+  auditorFmOk,
+  auditorFmOk ? "valid YAML" : "missing name/description"
+);
+
+try {
+  const out = execFileSync(
+    process.execPath,
+    [
+      path.join(ROOT, "packs/skill-conflict-auditor/scripts/audit-skills.mjs"),
+      "--dir",
+      ROOT,
+      "--workspace",
+      ROOT,
+      "--json",
+    ],
+    { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }
+  );
+  const parsed = JSON.parse(out);
+  const ok = parsed.summary.totalSkillFiles >= 2 && parsed.summary.nameCollisions === 0;
+  record(
+    "audit-skills.mjs smoke test on this repo",
+    ok,
+    `${parsed.summary.totalSkillFiles} skills scanned, ${parsed.summary.nameCollisions} collisions`
+  );
+} catch (err) {
+  record("audit-skills.mjs smoke test on this repo", false, err.message);
 }
 
 // 5. Validate CSS token purity, Humanizer copy rules & WCAG structural markers

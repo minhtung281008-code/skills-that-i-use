@@ -25,6 +25,7 @@ Classify the user's request into **one** lane below and load **only** the listed
 | Technical docs, slides, diagrams, or prose polish | `playbooks/05-viet-tai-lieu-va-ve-so-do.md` | `skills/diagram-design.md`, `skills/humanizer.md` |
 | Choosing or combining multi-agent architectures | `guides/combining-skills.md` | `skills/swarm.md`, `skills/run-workflow.md`, `skills/paperclip.md`, `skills/open-sdlc.md` |
 | Setting up a new repo with anti-conflict guardrails | `templates/AGENTS.template.md` + `templates/CONSTRAINTS.template.md` | `guides/installation-cheatsheet.md` |
+| Auditing installed skills for name collisions or bloat | `packs/skill-conflict-auditor/SKILL.md` | `examples/skill-audit-benchmark.md` |
 | Authoring a new `SKILL.md` or system prompt | `guides/designing-skills.md` or `guides/prompt-engineering-patterns.md` | `templates/SKILL.template.md`, `templates/SYSTEM_PROMPT.template.md` |
 | Installing one of the 15 skills / CLIs | `guides/installation-cheatsheet.md` | Specific `skills/<name>.md` |
 
