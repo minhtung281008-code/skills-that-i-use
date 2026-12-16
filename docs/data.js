@@ -632,5 +632,63 @@ window.SKILLS_HUB_DATA = {
       fit: "Làm sản phẩm phần mềm thật từ PRD -> QA sandbox -> Merge khóa SHA -> Release.",
       skillId: "open-sdlc"
     }
+  ],
+
+  generatorPresets: [
+    {
+      id: "full-eng",
+      label: "Full Engineering",
+      skills: ["superpowers", "agent-skills", "ponytail", "graphify"]
+    },
+    {
+      id: "repo-audit",
+      label: "Codebase Audit",
+      skills: ["graphify", "ponytail", "agent-skills"]
+    },
+    {
+      id: "ba-ui",
+      label: "BA + UI Đồ án",
+      skills: ["smart-ojt-fpt", "ui-ux-pro-max", "agent-skills", "diagram-design"]
+    },
+    {
+      id: "docs-slides",
+      label: "Docs & Sơ đồ",
+      skills: ["diagram-design", "ui-ux-pro-max", "humanizer"]
+    }
+  ],
+
+  techStacks: [
+    {
+      id: "ts-next",
+      label: "TypeScript / Next.js",
+      checkFast: "npx tsc --noEmit && npx eslint --cache .",
+      checkTask: "npm test -- --run",
+      checkFull: "npm run build && npm audit --audit-level=high",
+      coverageCmd: "npm test -- --coverage"
+    },
+    {
+      id: "py-fastapi",
+      label: "Python / FastAPI",
+      checkFast: "ruff check . && mypy .",
+      checkTask: "pytest -q",
+      checkFull: "pytest --cov && pip-audit",
+      coverageCmd: "pytest --cov=src --cov-report=term-missing"
+    },
+    {
+      id: "go",
+      label: "Go",
+      checkFast: "go vet ./...",
+      checkTask: "go test ./...",
+      checkFull: "go test -race ./... && go build ./...",
+      coverageCmd: "go test -cover ./..."
+    },
+    {
+      id: "pure-web",
+      label: "Pure HTML / CSS / JS",
+      checkFast: "node --check app.js && node --check data.js",
+      checkTask: "node scripts/verify.mjs",
+      checkFull: "node scripts/verify.mjs",
+      coverageCmd: "node scripts/verify.mjs"
+    }
   ]
 };

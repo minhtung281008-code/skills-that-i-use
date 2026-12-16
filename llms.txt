@@ -46,5 +46,8 @@
 - [templates/AGENTS.template.md](templates/AGENTS.template.md): Anti-conflict AGENTS.md starter for projects using multiple skill packs.
 - [templates/CONSTRAINTS.template.md](templates/CONSTRAINTS.template.md): Mechanical quality contract (Floor, Enforced checks, Ratchets, Expiring exceptions).
 
-## Interactive Web App (`docs/`)
-- [docs/index.html](docs/index.html): Static GitHub Pages web hub (0 external JS dependencies, 3-layer CSS tokens, WCAG 2.2 AA).
+## Interactive Web App & Verification (`docs/` & `scripts/`)
+- [docs/index.html](docs/index.html): Static GitHub Pages web hub (0 external JS dependencies, 3-layer CSS tokens, WCAG 2.2 AA, interactive Stack & Config Generator).
+- [scripts/verify.mjs](scripts/verify.mjs): Zero-dependency verification suite run in GitHub Actions CI.
+- [CONTRIBUTING.md](CONTRIBUTING.md): Contribution standards and verification gate.
+- [LICENSE](LICENSE): MIT License.

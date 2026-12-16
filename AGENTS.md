@@ -22,7 +22,5 @@ This repository is both a **human-readable AI Agent Skills handbook** and an **A
    - `docs/index.html` and `docs/data.js` MUST contain **0 em-dashes (`—`)** and **0 emojis as UI icons** (inline SVG only).
    - Preserve WCAG 2.2 AA landmarks (`skip-link`, `<main>`, `<nav>`, `<dialog>`, `:focus-visible`, `aria-live`, `prefers-reduced-motion`).
 3. **Verify Before Committing:**
-   - Check `node --check docs/data.js` and `node --check docs/app.js`.
-   - Verify **0 broken relative Markdown links** across all `.md` files (excluding fenced code blocks and inline code).
-   - Confirm every `docPath` in `docs/data.js` resolves to an existing file on disk.
+   - Run `node scripts/verify.mjs` (zero dependencies; matches `.github/workflows/ci.yml`). All checks must print `[PASS]` with exit code `0`.
 4. **Writing Style:** Write clear, direct Vietnamese explanations of *how things work* (not brochure fluff). Avoid generic AI-slop fillers.

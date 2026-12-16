@@ -25,6 +25,7 @@
         <a href="#advisor">Chọn combo</a>
         <a href="#explorer">15 Skills</a>
         <a href="#playbooks">5 Playbooks</a>
+        <a href="#generator">Tạo Config</a>
         <a href="#matrix">Đa tác tử</a>
       </nav>
 
@@ -130,6 +131,61 @@
 
         <div id="playbook-tabs" class="playbook-tabs" role="tablist" aria-label="Danh sách 5 Playbooks"></div>
         <div id="playbook-board" class="playbook-board" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <section id="generator" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Tạo Stack &amp; File Cấu Hình Tự Động</h2>
+            <p class="section-sub">Chọn các skill bạn muốn cài và ngôn ngữ dự án. Công cụ tự phát hiện xung đột và xuất sẵn AGENTS.md, CONSTRAINTS.md cùng script cài đặt 1 chạm.</p>
+          </div>
+          <div id="gen-presets" class="filter-tabs" role="group" aria-label="Bộ chọn nhanh"></div>
+        </div>
+
+        <div class="generator-layout">
+          <div class="gen-controls">
+            <div class="gen-field-row">
+              <div class="gen-field">
+                <label class="gen-label" for="gen-stack">Ngôn ngữ / Stack dự án</label>
+                <select id="gen-stack" class="gen-select"></select>
+              </div>
+              <div class="gen-field">
+                <label class="gen-label" for="gen-shell">Hệ điều hành (Script cài)</label>
+                <select id="gen-shell" class="gen-select">
+                  <option value="ps1">Windows (PowerShell .ps1)</option>
+                  <option value="sh">macOS / Linux (Bash .sh)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="gen-field">
+              <div class="gen-label-bar">
+                <span class="gen-label">Chọn các bộ Skill muốn dùng</span>
+                <span id="gen-selected-count" class="result-count">4 skill đã chọn</span>
+              </div>
+              <div id="gen-skill-list" class="skill-check-grid" role="group" aria-label="Danh sách skill cần tạo cấu hình"></div>
+            </div>
+
+            <div id="gen-conflicts" class="conflict-list" aria-live="polite"></div>
+          </div>
+
+          <div class="gen-output">
+            <div class="gen-output-head">
+              <div id="gen-tabs" class="filter-tabs" role="tablist" aria-label="Chọn tệp xem trước">
+                <button type="button" class="filter-tab" role="tab" data-gen-tab="agents" aria-selected="true">AGENTS.md</button>
+                <button type="button" class="filter-tab" role="tab" data-gen-tab="constraints" aria-selected="false">CONSTRAINTS.md</button>
+                <button type="button" class="filter-tab" role="tab" data-gen-tab="install" aria-selected="false" id="gen-install-tab">install.ps1</button>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn" id="gen-copy-btn">Copy</button>
+                <button type="button" class="btn btn-primary" id="gen-download-btn">Tải file</button>
+              </div>
+            </div>
+            <pre class="code-block gen-code"><code id="gen-code-preview"></code></pre>
+          </div>
+        </div>
       </div>
     </section>
 

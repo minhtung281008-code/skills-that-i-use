@@ -755,6 +755,146 @@ kbd {
   color: var(--color-text-muted);
 }
 
+/* === Interactive Stack & Config Generator === */
+.generator-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.gen-controls,
+.gen-output {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.gen-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.gen-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.gen-label-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.gen-label {
+  font-family: var(--p-font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+}
+
+.gen-select {
+  height: 40px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--color-text-strong);
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.skill-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.skill-chip-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.skill-chip-check:hover {
+  border-color: var(--color-border-strong);
+}
+
+.skill-chip-check.is-checked {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-text-strong);
+}
+
+.skill-chip-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.conflict-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.conflict-item {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-warning);
+  background: var(--color-warning-soft);
+  color: var(--color-text);
+  font-size: 0.84rem;
+}
+
+.conflict-ok {
+  border-left-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.gen-output-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.gen-output-head .filter-tab[aria-selected="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.gen-code {
+  padding-right: var(--space-4);
+  max-height: 500px;
+  overflow: auto;
+  font-size: 0.8rem;
+}
+
 /* === Multi-Agent Comparison Table === */
 .table-wrap {
   overflow-x: auto;
@@ -939,7 +1079,8 @@ kbd {
   }
 
   .hero-grid,
-  .wizard-layout {
+  .wizard-layout,
+  .generator-layout {
     grid-template-columns: 1fr;
   }
 }
@@ -950,7 +1091,9 @@ kbd {
   }
 
   .skills-grid,
-  .split-boxes {
+  .split-boxes,
+  .gen-field-row,
+  .skill-check-grid {
     grid-template-columns: 1fr;
   }
 
