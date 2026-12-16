@@ -118,6 +118,21 @@ try {
     ok,
     `${parsed.summary.totalSkillFiles} skills scanned, ${parsed.summary.nameCollisions} collisions`
   );
+
+  const rulesOut = execFileSync(
+    process.execPath,
+    [
+      path.join(ROOT, "packs/skill-conflict-auditor/scripts/audit-skills.mjs"),
+      "--dir",
+      ROOT,
+      "--workspace",
+      ROOT,
+      "--print-rules",
+    ],
+    { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }
+  );
+  const rulesOk = rulesOut.includes("## Skill Conflict-Resolution Rules");
+  record("audit-skills.mjs --print-rules output", rulesOk, rulesOk ? "Markdown rules emitted" : "missing heading");
 } catch (err) {
   record("audit-skills.mjs smoke test on this repo", false, err.message);
 }

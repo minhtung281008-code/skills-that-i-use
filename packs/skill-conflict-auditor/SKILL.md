@@ -26,6 +26,9 @@ When two skill packs define the same name (for example `test-driven-development`
 
    # Emit structured JSON for automation or reporting
    node packs/skill-conflict-auditor/scripts/audit-skills.mjs --dir . --json
+
+   # Print a tailored Markdown rules block ready to paste into AGENTS.md
+   node packs/skill-conflict-auditor/scripts/audit-skills.mjs --print-rules
    ```
 2. **Inspect the 4 finding classes returned by the script:**
    - **Name Collisions (High):** Two or more `SKILL.md` files declare the same YAML `name:`. Pick one canonical authority in `AGENTS.md`.

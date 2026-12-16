@@ -1,6 +1,7 @@
 ![Skills That I Use](assets/banner.svg)
 
 [![Verify Repository](https://github.com/minhtung281008-code/skills-that-i-use/actions/workflows/ci.yml/badge.svg)](https://github.com/minhtung281008-code/skills-that-i-use/actions/workflows/ci.yml)
+[![Live Web Hub](https://img.shields.io/badge/Live_Web_Hub-GitHub_Pages-059669.svg)](https://minhtung281008-code.github.io/skills-that-i-use/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB.svg)](LICENSE)
 
 **Ngôn ngữ:** **Tiếng Việt** | [English](README.en.md)
