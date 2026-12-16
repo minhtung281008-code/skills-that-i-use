@@ -12,6 +12,7 @@ Repo đi kèm một **trang web tra cứu tương tác** trong [`docs/`](docs/in
 - **Wizard chọn combo skill** theo bài toán + cảnh báo xung đột + copy prompt khởi động.
 - **5 Playbooks tương tác** có checklist tiến độ tự lưu trên trình duyệt + bảng so sánh 5 mô hình đa tác tử + Light/Dark mode.
 - **Bật live trên GitHub Pages (2 bước):** Vào `Settings → Pages → Source: Deploy from a branch → Branch: main / Folder: /docs → Save` để mở trực tiếp tại `https://minhtung281008-code.github.io/skills-that-i-use/`.
+- **Xem hậu trường từng bước tạo trang web này:** **[Example Case Study: Xây `docs/` bằng 6 skill thực tế](examples/web-build-walkthrough.md)** *(ghi lại lệnh BM25 thật, bảng so sánh Trước/Sau và lỗi thật bị bắt ở vòng kiểm chứng)*.
 
 ---
 
